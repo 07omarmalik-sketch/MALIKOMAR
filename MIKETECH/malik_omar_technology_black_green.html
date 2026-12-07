@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop quality laptops at MIKETECHNOLOGY.">
+  <link rel="icon" href="images/miss-berry-favicon.ico" type="image/x-icon">
+  <title>MIKETECHNOLOGY | Laptops</title>
+  <style>
+    :root {
+      --ink:#202124; --muted:#6b7280; --orange:#f36b21; --orange-dark:#d95312;
+      --cream:#fff8f2; --line:#ececec; --surface:#fff; --green:#16865b;
+      --shadow:0 8px 28px rgba(25,25,25,.08); --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#fafafa;color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    .announcement{background:#202124;color:#fff;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:.25px}
+    .announcement strong{color:#ffb27e}
+    .header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+    .header-main{max-width:1280px;margin:auto;padding:16px 24px;display:flex;align-items:center;gap:24px}
+    .brand{display:flex;align-items:center;gap:10px;min-width:230px}
+    .brand-mark{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 3px 12px rgba(18,76,49,.16)}
+    .brand-name{font-size:16px;font-weight:900;letter-spacing:.3px;line-height:1.1}
+    .brand-name small{display:block;color:#f36b21;font-size:9px;letter-spacing:2px;margin-top:4px}
+    .search{display:flex;flex:1;max-width:620px;background:#f5f5f5;border:1px solid #eee;border-radius:999px;padding:5px 6px 5px 18px;align-items:center}
+    .search input{border:0;outline:0;background:transparent;flex:1;min-width:0;padding:9px 4px;font-size:14px}
+    .search button{border:0;background:var(--orange);color:#fff;border-radius:999px;padding:10px 19px;font-weight:700}
+    .header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+    .icon-btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 13px;font-weight:700;color:#333;position:relative}
+    .count{position:absolute;top:-7px;right:-7px;background:var(--orange);color:#fff;border-radius:20px;min-width:19px;height:19px;font-size:11px;display:grid;place-items:center;padding:0 4px}
+    .nav{border-top:1px solid #f1f1f1}
+    .nav-inner{max-width:1280px;margin:auto;padding:0 24px;display:flex;gap:27px;overflow:auto;white-space:nowrap}
+    .nav a{padding:13px 0;font-size:13px;color:#555;font-weight:650}
+    .nav a:hover{color:var(--orange)}
+    .wrap{max-width:1280px;margin:auto;padding:24px}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+    .hero-main{min-height:330px;border-radius:24px;padding:42px 44px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(circle at 82% 25%,#ffb06d 0,transparent 25%),linear-gradient(115deg,#272a31,#4b3030 60%,#b94e23)}
+    .hero-main:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff35;border-radius:50%;right:-55px;bottom:-155px;box-shadow:0 0 0 35px #ffffff0d,0 0 0 75px #ffffff0a}
+    .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2.4px;color:#ffd1b1;font-weight:800}
+    .hero h1{font-size:clamp(34px,4vw,52px);line-height:1.04;max-width:560px;margin:15px 0}
+    .hero p{color:#f4e9e3;max-width:440px;line-height:1.65;font-size:14px}
+    .primary-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:13px 22px;font-weight:800;margin-top:12px;box-shadow:0 7px 18px #f36b2140}
+    .primary-btn:hover{background:var(--orange-dark)}
+    .hero-side{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+    .side-promo{border-radius:20px;padding:24px;display:flex;justify-content:space-between;align-items:center;overflow:hidden}
+    .side-promo:first-child{background:#fff0e5}
+    .side-promo:last-child{background:#e9f2f0}
+    .side-promo h3{margin:7px 0;font-size:20px}
+    .side-promo p{font-size:12px;color:#666;margin:0}
+    .promo-icon{font-size:48px;filter:drop-shadow(0 8px 8px #0001)}
+    .trust-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 30px}
+    .trust{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;align-items:center;gap:11px;font-size:12px;font-weight:750}
+    .trust span{font-size:22px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:30px 0 16px}
+    .section-head h2{font-size:25px;margin:0}
+    .section-head p{font-size:13px;color:var(--muted);margin:6px 0 0}
+    .text-link{color:var(--orange);font-size:13px;font-weight:800}
+    .categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    .category{border:1px solid var(--line);background:#fff;border-radius:15px;padding:17px 12px;text-align:center;transition:.2s}
+    .category:hover,.category.active{border-color:#ffb58c;box-shadow:0 5px 18px #f36b2117;transform:translateY(-2px)}
+    .category .emoji{font-size:29px;display:block;margin-bottom:9px}
+    .category strong{font-size:13px}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .filter{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#555}
+    .filter.active{background:#fff0e7;border-color:#ffc29f;color:#c94e13}
+    .sort{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:12px}
+    .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,280px));gap:16px}
+    .product{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;position:relative;transition:.2s}
+    .product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .product-image{height:190px;background:#f5f5f5;position:relative;display:grid;place-items:center;overflow:hidden}
+    .product-image img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+    .product:hover .product-image img{transform:scale(1.05)}
+    .product-gallery{position:absolute;inset:0;display:grid;place-items:center;background:#f5f5f5}
+    .product-gallery img{width:100%;height:100%;object-fit:contain;padding:8px}
+    .gallery-nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:1px solid #dfe7e1;border-radius:50%;background:#ffffffed;color:#173b2a;font-size:22px;line-height:1;display:grid;place-items:center;box-shadow:0 2px 8px #0002}
+    .gallery-nav:hover{background:#fff}
+    .gallery-prev{left:9px}
+    .gallery-next{right:9px}
+    .gallery-count{position:absolute;top:10px;right:10px;padding:4px 8px;border-radius:20px;background:#ffffffed;color:#173b2a;font-size:10px;font-weight:800}
+    .gallery-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:6px 9px;border-radius:20px;background:#ffffffd9}
+    .gallery-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#9aaba0}
+    .gallery-dot[aria-current="true"]{background:#138a55}
+    .tag{position:absolute;top:12px;left:12px;background:#f36b21;color:#fff;padding:5px 9px;border-radius:6px;font-size:10px;font-weight:900}
+    .heart{position:absolute;top:10px;right:10px;width:33px;height:33px;border:0;border-radius:50%;background:#ffffffed;font-size:18px;color:#555}
+    .heart.liked{color:#ed4b65}
+    .product-info{padding:14px}
+    .product-category{font-size:10px;color:#999;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+    .product h3{font-size:14px;line-height:1.4;margin:7px 0 8px;min-height:39px}
+    .rating{font-size:11px;color:#e69b19}
+    .rating span{color:#888;margin-left:4px}
+    .price-row{display:flex;align-items:baseline;gap:8px;margin:10px 0}
+    .price{font-size:19px;font-weight:900}
+    .old-price{font-size:11px;color:#aaa;text-decoration:line-through}
+    .stock{font-size:10px;color:var(--green);font-weight:800}
+    .add-btn{width:100%;border:0;background:#ffd400;color:#1a1a1a;border-radius:10px;padding:18px 16px;margin-top:11px;font-size:18px;font-weight:900}
+    .add-btn:hover{background:#4900e6;color:#111}
+    .empty{grid-column:1/-1;text-align:center;padding:45px 20px;background:#fff;border:1px dashed #ddd;border-radius:15px;color:#777}
+    .newsletter{margin:42px 0 25px;padding:28px 32px;border-radius:20px;background:#252830;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .newsletter h2{margin:0 0 6px;font-size:22px}
+    .newsletter p{margin:0;color:#c7c8cc;font-size:13px}
+    .newsletter-form{display:flex;gap:8px;max-width:420px;width:100%}
+    .newsletter-form input{min-width:0;flex:1;border:0;border-radius:9px;padding:12px}
+    .newsletter-form button{border:0;border-radius:9px;background:var(--orange);color:#fff;padding:0 16px;font-weight:800}
+    footer{background:#fff;border-top:1px solid var(--line);margin-top:35px}
+    .footer-inner{max-width:1280px;margin:auto;padding:32px 24px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+    footer h4{margin:0 0 12px}
+    footer p,footer a{font-size:12px;color:#777;line-height:1.8}
+    .copyright{border-top:1px solid var(--line);padding:14px 24px;text-align:center;color:#999;font-size:11px}
+    .overlay{position:fixed;inset:0;background:#0007;z-index:50;display:none}
+    .overlay.show{display:block}
+    .drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:#fff;padding:23px;overflow:auto;box-shadow:-10px 0 30px #0002}
+    .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
+    .drawer-head h2{font-size:20px;margin:0}
+    .close{border:0;background:#f2f2f2;border-radius:50%;width:34px;height:34px;font-size:19px}
+    .cart-item{display:grid;grid-template-columns:70px 1fr auto;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);align-items:center}
+    .cart-item img{width:70px;height:65px;object-fit:cover;border-radius:9px;background:#eee}
+    .cart-item h4{font-size:12px;margin:0 0 5px}
+    .cart-item small{color:#777}
+    .qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+    .qty button{border:1px solid #ddd;background:#fff;border-radius:6px;width:24px;height:24px}
+    .cart-total{display:flex;justify-content:space-between;font-weight:900;font-size:18px;margin:20px 0}
+    .full{width:100%}
+    .modal-wrap{position:fixed;inset:0;background:#0008;z-index:70;display:none;place-items:center;padding:18px}
+    .modal-wrap.show{display:grid}
+    .modal{background:#fff;border-radius:18px;padding:24px;width:min(520px,100%);max-height:90vh;overflow:auto;box-shadow:var(--shadow)}
+    .modal h2{margin:0 0 7px;font-size:21px}
+    .modal .sub{color:#777;font-size:12px;margin:0 0 18px}
+    .notice{background:#fff5eb;border:1px solid #ffdfc8;border-radius:10px;padding:12px;font-size:11px;line-height:1.5;color:#79543e;margin:12px 0}
+    @media(max-width:900px){.header-main{flex-wrap:wrap;gap:12px}.brand{min-width:0}.search{order:3;max-width:none;flex-basis:100%}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-side{grid-template-columns:1fr 1fr;grid-template-rows:auto}.hero-main{min-height:280px}}
+    @media(max-width:620px){.wrap{padding:15px}.header-main{padding:12px 15px}.brand-name{font-size:13px}.brand-mark{width:44px;height:44px}.header-actions{gap:6px}.icon-btn{padding:9px}.nav-inner{padding:0 15px;gap:20px}.hero-main{padding:29px 25px;min-height:300px}.hero h1{font-size:37px}.hero-side{grid-template-columns:1fr}.side-promo{min-height:105px}.trust-row{grid-template-columns:repeat(2,1fr)}.trust{padding:11px;font-size:10px}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-image{height:145px}.product-info{padding:11px}.product h3{font-size:12px}.price{font-size:17px}.toolbar{align-items:flex-start;flex-direction:column}.newsletter{padding:22px;align-items:flex-start;flex-direction:column}.newsletter-form{max-width:none}.footer-inner{grid-template-columns:1fr 1fr}.footer-inner>div:first-child{grid-column:1/-1}.form-grid{grid-template-columns:1fr}.field.full-field{grid-column:auto}}
+
+
+    /* EMERALD GREEN + WHITE THEME inspired by the clean TechTinkerer storefront */
+    :root{
+      --ink:#17251f; --muted:#64746c; --orange:#138a55; --orange-dark:#0c7043;
+      --cream:#f2faf5; --line:#e0ebe4; --surface:#fff; --green:#138a55;
+      --shadow:0 12px 30px rgba(18,76,49,.09); --radius:16px;
+    }
+    body{background:#f7faf8;color:#17251f}
+    .announcement{background:#0d3524;color:#fff}
+    .announcement strong{color:#a9edc5}
+    .header{background:#fff;box-shadow:0 3px 18px rgba(18,76,49,.07)}
+    .brand-mark{background:linear-gradient(135deg,#20a66b,#087342);color:#fff;box-shadow:0 5px 14px #138a5533;border:0}
+    .brand-name{color:#17251f}
+    .brand-name small{color:#138a55}
+    .search{background:#f4f8f5;border-color:#e1ebe4}
+    .search input{color:#17251f}
+    .search input::placeholder{color:#89968e}
+    .search button,.primary-btn{background:#138a55;color:#fff;box-shadow:0 7px 18px #138a5526}
+    .search button:hover,.primary-btn:hover{background:#0c7043;color:#fff}
+    .icon-btn{border-color:#e0ebe4;background:#fff;color:#173b2a}
+    .count{background:#138a55;color:#fff}
+    .nav{border-color:#e7eee9}
+    .nav a{color:#52635a}
+    .nav a:hover,.text-link{color:#138a55}
+    .hero-main{background:radial-gradient(circle at 83% 22%,#55c58b 0,transparent 28%),linear-gradient(115deg,#073d28,#0d7045 62%,#15945c);border:1px solid #0e754a}
+    .eyebrow{color:#c6f5d9}
+    .hero p{color:#e3f7eb}
+    .hero-main:after{border-color:#ffffff35;box-shadow:0 0 0 35px #ffffff0d,0 0 0 75px #ffffff08}
+    .side-promo,.side-promo:first-child,.side-promo:last-child{background:#eff9f2;border:1px solid #dceee2;color:#173b2a}
+    .side-promo p{color:#617268}
+    .trust{background:#fff;border-color:#e0ebe4;color:#254333}
+    .section-head h2{color:#17251f}
+    .section-head p{color:#64746c}
+    .category{background:#fff;border-color:#e0ebe4;color:#173b2a}
+    .category:hover,.category.active{border-color:#79c99b;box-shadow:0 5px 18px #138a5517}
+    .filter,.sort{background:#fff;border-color:#e0ebe4;color:#52635a}
+    .filter.active{background:#e8f7ee;border-color:#9bd7b2;color:#0c7043}
+    .product{background:#fff;border-color:#e3ece6}
+    .product-image{background:#f0f5f1}
+    .tag{background:#138a55;color:#fff}
+    .heart{background:#ffffffed;color:#52635a}
+    .product-category{color:#7c8b82}
+    .product h3{color:#17251f}
+    .rating{color:#d99a24}
+    .rating span{color:#7c8b82}
+    .old-price{color:#98a49c}
+    .stock{color:#138a55}
+    .add-btn{background:#ffd400;color:#1a1a1a;border:1px solid #e6bd00}
+    .add-btn:hover{background:#e6bd00;color:#111}
+    .empty{background:#fff;border-color:#d7e7dc;color:#718078}
+    .newsletter{background:linear-gradient(115deg,#0d3524,#12623e);border:1px solid #176b46}
+    .newsletter p{color:#d0ead9}
+    .newsletter-form input{background:#fff;color:#17251f}
+    .newsletter-form button{background:#b8efce;color:#0d3524}
+    footer{background:#fff;border-color:#e0ebe4}
+    footer p,footer a{color:#6c7b72}
+    footer h4{color:#173b2a}
+    .copyright{border-color:#e0ebe4;color:#87948c}
+    .drawer{background:#fff;color:#17251f}
+    .drawer-head{border-color:#e0ebe4}
+    .close{background:#edf5ef;color:#173b2a}
+    .cart-item{border-color:#e0ebe4}
+    .cart-item small{color:#718078}
+    .qty button{background:#fff;border-color:#dce8df;color:#173b2a}
+    .modal{background:#fff;color:#17251f}
+    .modal .sub{color:#718078}
+    .notice{background:#f0f9f3;border-color:#d5eddf;color:#42624e}
+    .overlay{background:#0007}
+    @media(max-width:620px){.header{background:#fff}}
+
+
+    /* DARK CHARCOAL BACKGROUND + EMERALD GREEN ACCENTS */
+    :root{
+      --ink:#eef7f1; --muted:#a1b2a8; --line:#26372d; --surface:#111a15;
+      --cream:#101913; --green:#20b875;
+      --shadow:0 12px 32px rgba(0,0,0,.32);
+    }
+    body{background:#080d0a;color:#eef7f1}
+    .announcement{background:#050806;color:#eaf7ef}
+    .announcement strong{color:#7ce5ae}
+    .header{background:#0d1510;box-shadow:0 3px 20px rgba(0,0,0,.35)}
+    .brand-name{color:#f2faf5}
+    .brand-name small{color:#35c782}
+    .search{background:#151f19;border-color:#2b3c31}
+    .search input{color:#f2faf5}
+    .search input::placeholder{color:#8fa197}
+    .icon-btn{background:#142019;border-color:#2b3c31;color:#eaf7ef}
+    .nav{border-color:#26372d}
+    .nav a{color:#b5c4bb}
+    .nav a:hover,.text-link{color:#48d28f}
+    .hero-main{background:radial-gradient(circle at 83% 22%,#25a968 0,transparent 28%),linear-gradient(115deg,#07301f,#0b5938 62%,#117849);border:1px solid #16784a}
+    .side-promo,.side-promo:first-child,.side-promo:last-child{background:#111c15;border:1px solid #293c30;color:#effaf3}
+    .side-promo .eyebrow{color:#65d99b!important}
+    .side-promo p{color:#a8b9ae}
+    .trust{background:#111a15;border-color:#293c30;color:#e2f1e7}
+    .section-head h2,.section-head p{color:#eef7f1}
+    .section-head p{color:#a1b2a8}
+    .category{background:#111a15;border-color:#293c30;color:#eaf7ef}
+    .category:hover,.category.active{border-color:#36bd7b;box-shadow:0 5px 20px #138a5528}
+    .filter,.sort{background:#111a15;border-color:#293c30;color:#d6e5dc}
+    .filter.active{background:#123c29;border-color:#238b59;color:#8aefb7}
+    .product{background:#111a15;border-color:#293c30}
+    .product-image{background:#18231c}
+    .product-category{color:#9aaca1}
+    .product h3{color:#f0f8f3}
+    .rating span{color:#a1b2a8}
+    .old-price{color:#899b90}
+    .stock{color:#53d994}
+    .add-btn{background:#ffd400;color:#1a1a1a;border:1px solid #e6bd00}
+    .add-btn:hover{background:#e6bd00;color:#111}
+    .empty{background:#111a15;border-color:#34483a;color:#a1b2a8}
+    .newsletter{background:linear-gradient(115deg,#092b1c,#0d5133);border:1px solid #176b46}
+    footer{background:#0d1510;border-color:#26372d}
+    footer p,footer a{color:#a1b2a8}
+    footer h4{color:#eaf7ef}
+    .copyright{border-color:#26372d;color:#83958a}
+    .drawer{background:#0f1812;color:#eef7f1}
+    .drawer-head{border-color:#293c30}
+    .close{background:#1b2a20;color:#eaf7ef}
+    .cart-item{border-color:#293c30}
+    .cart-item small{color:#a1b2a8}
+    .qty button{background:#142019;border-color:#34483a;color:#eaf7ef}
+    .modal{background:#111a15;color:#eef7f1;border:1px solid #293c30}
+    .modal .sub{color:#a1b2a8}
+    .notice{background:#14271b;border-color:#28563a;color:#b9e5c9}
+    .overlay{background:#000b}
+    .count{background:#138a55;color:#fff}
+    .heart{background:#17231b;color:#dcebe1}
+    .heart.liked{color:#ff7790}
+    @media(max-width:620px){.header{background:#0d1510}}
+
+    .zoom-trigger{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+    .zoom-trigger:focus-visible{outline:3px solid #20b875;outline-offset:-4px}
+    .product-modal-wrap{z-index:80}
+    .product-modal{width:min(920px,100%);max-height:94vh}
+    .product-modal-image{height:clamp(280px,62vh,640px);position:relative;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#080d0a}
+    .product-modal-image img{width:100%;height:100%;object-fit:contain}
+    .product-modal-image .gallery-nav{width:44px;height:44px;font-size:28px}
+    .product-modal-image .gallery-count{font-size:12px}
+    .product-modal-details{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-top:18px}
+    .product-modal-details h3{margin:0 0 7px;font-size:20px}
+    .product-modal-details p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+    .product-modal-price{font-size:22px;font-weight:900;white-space:nowrap}
+    .zoom-hint{margin:7px 0 0;color:var(--muted);font-size:11px}
+    @media(max-width:620px){.product-modal{padding:16px}.product-modal-image{height:55vh;min-height:250px}.product-modal-details{flex-direction:column;gap:8px}.product-modal-price{font-size:20px}}
+    .payment-methods{display:grid;gap:9px;margin:18px 0;border:0;padding:0}
+    .payment-methods legend{font-size:14px;font-weight:850;margin-bottom:9px}
+    .payment-option{display:flex;align-items:flex-start;gap:10px;padding:13px;border:1px solid var(--line);border-radius:11px;cursor:pointer}
+    .payment-option input{margin:3px 0 0;accent-color:#20b875}
+    .payment-option span{display:grid;gap:4px}
+    .payment-option strong{color:#ffd400}
+    .payment-option small{font-size:11px;line-height:1.5;color:var(--muted)}
+    .payment-instructions{margin:10px 0 18px}
+    .whatsapp-order{border-top:1px solid var(--line);padding-top:16px}
+    .whatsapp-order[hidden]{display:none}
+    .whatsapp-order p{font-size:12px;line-height:1.5;color:var(--muted)}
+    .notice[hidden],.filter[hidden]{display:none}
+    .order-record{background:#0d1510;border:1px solid #293c30;border-radius:12px;padding:14px;margin:12px 0}
+    .order-record-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+    .order-record-status{color:#ffd400;font-size:11px;font-weight:800;text-align:right}
+    .order-record p,.order-record li{font-size:12px;line-height:1.5;color:var(--muted)}
+    .order-record ul{padding-left:20px}
+    .order-record-total{font-weight:900;color:var(--ink)!important}
+    .whatsapp-link,.floating-whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;background:#25d366;color:#fff;font-weight:800}
+    .whatsapp-link{width:100%;padding:12px 14px;font-size:13px}
+    .whatsapp-link:hover,.floating-whatsapp:hover{background:#1da851;color:#fff}
+    .icon-sprite{position:absolute;width:0;height:0;overflow:hidden}
+    .whatsapp-icon{width:25px;height:25px;flex:none;fill:currentColor}
+    .whatsapp-contact{display:inline-flex;align-items:center;gap:7px;color:#138a55;font-weight:800}
+    .floating-whatsapp{position:fixed;right:20px;bottom:20px;z-index:40;padding:12px 18px;box-shadow:0 6px 20px #0004;font-size:14px}
+    @media(max-width:620px){.floating-whatsapp{right:13px;bottom:13px;padding:11px 14px;font-size:13px}.floating-whatsapp .whatsapp-icon{width:23px;height:23px}}
+    .hero-slider{height:390px;position:relative;overflow:hidden;border:1px solid #174b31;border-radius:22px;background:linear-gradient(115deg,#071d13,#0b5938 63%,#14784b);box-shadow:var(--shadow)}
+    .hero-slide{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;padding:34px 72px;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
+    .hero-slide.is-active{opacity:1;visibility:visible}
+    .hero-slide-copy{position:relative;z-index:1;max-width:470px}
+    .hero-slide .eyebrow{color:#8ce4b2}
+    .hero-slide h1{font-size:clamp(34px,4vw,55px);line-height:1.04;margin:14px 0;color:#f2faf5}
+    .hero-slide p{max-width:420px;color:#c5ddce;line-height:1.65;font-size:14px}
+    .hero-slide-image{width:100%;height:100%;min-height:0;object-fit:contain;filter:drop-shadow(0 18px 22px #0005)}
+    .hero-slider .primary-btn{margin-top:8px}
+    .hero-slider-control{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:42px;height:42px;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:50%;background:#071d13aa;color:#fff;font-size:27px;line-height:1}
+    .hero-slider-control:hover{background:#138a55}
+    .hero-slider-prev{left:16px}
+    .hero-slider-next{right:16px}
+    .hero-slider-dots{position:absolute;bottom:17px;left:50%;z-index:3;display:flex;gap:8px;transform:translateX(-50%);padding:7px 11px;border-radius:20px;background:#071d13a8}
+    .hero-slider-dot{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#ffffff70}
+    .hero-slider-dot[aria-current="true"]{background:#75e3a8;transform:scale(1.2)}
+    @media(max-width:900px){.hero-slider{height:350px}.hero-slide{padding:30px 58px;grid-template-columns:1fr 1fr}.hero-slide h1{font-size:clamp(30px,5vw,45px)}}
+    @media(max-width:620px){.hero-slider{height:440px;border-radius:17px}.hero-slide{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:30px 30px 47px;align-items:start}.hero-slide-copy{max-width:none}.hero-slide h1{font-size:34px;margin:10px 0}.hero-slide p{font-size:12px;margin:8px 0}.hero-slide .primary-btn{padding:11px 17px;font-size:12px}.hero-slide-image{height:210px;min-height:0;margin-top:3px}.hero-slider-control{width:34px;height:34px;font-size:22px}.hero-slider-prev{left:8px}.hero-slider-next{right:8px}.hero-slider-dots{bottom:12px}}
+    @media(prefers-reduced-motion:reduce){.hero-slide{transition:none}}
+  </style>
+</head>
+<body>
+  <div class="announcement">WELCOME TO MIKETECHNOLOGY <strong>• Quality laptops. Smart prices.</strong></div>
+  <header class="header">
+    <div class="header-main">
+      <a class="brand" href="#">
+        <img class="brand-mark" src="images/miss-berry-logo.png" alt="Miss Berry emblem">
+        <div class="brand-name">MIKETECHNOLOGY<small>QUALITY LAPTOPS • UAE</small></div>
+      </a>
+      <form class="search" id="searchForm">
+        <input id="searchInput" type="search" placeholder="Search laptops..." aria-label="Search laptops">
+        <button type="submit">Search</button>
+      </form>
+      <div class="header-actions">
+        <button class="icon-btn" id="wishlistOpen" title="Wishlist">♡ <span class="count" id="wishCount">0</span></button>
+        <button class="icon-btn" id="cartOpen" title="Shopping cart">🛒 <span class="count" id="cartCount">0</span></button>
+        <button class="icon-btn" id="ordersOpen" title="My orders" aria-label="My orders">📦 <span class="count" id="orderCount">0</span></button>
+      </div>
+    </div>
+    <nav class="nav"><div class="nav-inner">
+      <a href="#products" data-category="Laptops">Laptops</a>
+      <a href="#about">About Us</a>
+    </div></nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-slider" id="laptopBanner" aria-label="Featured laptop images">
+      <article class="hero-slide is-active" aria-hidden="false">
+        <div class="hero-slide-copy">
+          <div class="eyebrow">Your technology destination</div>
+          <h1>Quality laptops. Affordable prices.</h1>
+          <p>Explore quality business laptops for work, study and everyday use.</p>
+          <a href="#products" class="primary-btn">SHOP LAPTOPS&nbsp; →</a>
+        </div>
+        <img class="hero-slide-image" src="images/2.png" alt="HP EliteBook laptop open, showing its keyboard and screen">
+      </article>
+      <article class="hero-slide" aria-hidden="true">
+        <div class="hero-slide-copy">
+          <div class="eyebrow">Built for your busy day</div>
+          <h1>Powerful. Portable. Ready for work.</h1>
+          <p>Find a dependable laptop for business, classes and everything in between.</p>
+          <a href="#products" class="primary-btn">EXPLORE THE LAPTOP&nbsp; →</a>
+        </div>
+        <img class="hero-slide-image" src="images/3.png" alt="HP EliteBook x360 in tablet mode">
+      </article>
+      <article class="hero-slide" aria-hidden="true">
+        <div class="hero-slide-copy">
+          <div class="eyebrow">A smart choice for work</div>
+          <h1>Meet your next everyday laptop.</h1>
+          <p>Shop the HP EliteBook 1040 G8 x360 with Intel Core i7 performance.</p>
+          <a href="#products" class="primary-btn">VIEW LAPTOP DETAILS&nbsp; →</a>
+        </div>
+        <img class="hero-slide-image" src="images/1.png" alt="Closed silver HP EliteBook laptop">
+      </article>
+      <article class="hero-slide" aria-hidden="true">
+        <div class="hero-slide-copy">
+          <div class="eyebrow">HP EliteBook 1040 G8 x360</div>
+          <h1>One laptop. More ways to get things done.</h1>
+          <p>Touchscreen convenience, 16GB memory and a fast 512GB SSD.</p>
+          <a href="#products" class="primary-btn">SHOP THIS LAPTOP&nbsp; →</a>
+        </div>
+        <img class="hero-slide-image" src="images/4.png" alt="HP EliteBook 1040 G8 x360 laptop specifications">
+      </article>
+      <button class="hero-slider-control hero-slider-prev" type="button" aria-label="Show previous laptop image">‹</button>
+      <button class="hero-slider-control hero-slider-next" type="button" aria-label="Show next laptop image">›</button>
+      <div class="hero-slider-dots" role="group" aria-label="Choose a laptop image">
+        <button class="hero-slider-dot" type="button" aria-label="Show image 1" aria-current="true"></button>
+        <button class="hero-slider-dot" type="button" aria-label="Show image 2" aria-current="false"></button>
+        <button class="hero-slider-dot" type="button" aria-label="Show image 3" aria-current="false"></button>
+        <button class="hero-slider-dot" type="button" aria-label="Show image 4" aria-current="false"></button>
+      </div>
+    </section>
+
+    <section class="trust-row">
+      <div class="trust"><span>🚚</span> Delivery options</div>
+      <div class="trust"><span>🛡️</span> Quality-focused products</div>
+      <div class="trust"><span>💬</span> Friendly support</div>
+      <div class="trust"><span>💻</span> Laptop sales</div>
+    </section>
+
+    <section id="products">
+      <div class="section-head">
+        <div><h2>Available laptop</h2><p>Tap any laptop photo to view it larger and see it clearly.</p></div>
+      </div>
+      <div class="toolbar">
+        <div class="filters" id="filters"><button class="filter active" data-category="Laptops">💻 Laptops</button></div>
+        <select class="sort" id="sortSelect" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="low">Price: Low to high</option>
+          <option value="high">Price: High to low</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+      </div>
+      <div class="products" id="productGrid"></div>
+    </section>
+
+    <section class="newsletter">
+      <div><h2>Stay connected with smart deals.</h2><p>Get updates when new products and offers arrive.</p></div>
+      <form class="newsletter-form" id="newsletterForm"><input type="email" placeholder="Your email address" required><button type="submit">Subscribe</button></form>
+    </section>
+  </main>
+
+  <svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="whatsappMark" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol></svg>
+  <a class="floating-whatsapp" id="floatingWhatsApp" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat with me on WhatsApp"><svg class="whatsapp-icon" aria-hidden="true"><use href="#whatsappMark"></use></svg><span>Chat with me</span></a>
+
+  <footer id="about">
+    <div class="footer-inner">
+      <div><a class="brand" href="#"><img class="brand-mark" src="images/miss-berry-logo.png" alt="Miss Berry emblem"><div class="brand-name">MIKETECH<small>QUALITY LAPTOPS • GHANA - UAE </small></div></a><p>Your destination for quality laptops at smart prices. Based in the UAE.</p></div>
+      <div><h4>Customer care</h4><p><a href="#products">Shop products</a><br><a href="#about">About us</a><br><a href="#" id="footerWhatsApp" class="whatsapp-contact"><svg class="whatsapp-icon" aria-hidden="true"><use href="#whatsappMark"></use></svg>Chat with me on WhatsApp</a></p></div>
+      <div><h4>Store information</h4><p>United Arab Emirates<br>Prices displayed in AED<br>© <span id="year"></span> MIKETECH</p></div>
+    </div>
+    <div class="copyright">Designed for Malik Omar Technology. Product availability and delivery terms should be confirmed with the store.</div>
+  </footer>
+
+  <div class="overlay" id="cartOverlay">
+    <aside class="drawer">
+      <div class="drawer-head"><h2 id="drawerTitle">Your shopping cart</h2><button class="close" id="cartClose">×</button></div>
+      <div id="cartItems"></div>
+      <div class="cart-total"><span>Total</span><span id="cartTotal">AED 0.00</span></div>
+      <button class="primary-btn full" id="checkoutBtn">Continue to checkout</button>
+      <p style="font-size:11px;color:#888;line-height:1.5">Choose Pay on Delivery, MTN MoMo, or WhatsApp payment at checkout.</p>
+    </aside>
+  </div>
+
+  <div class="modal-wrap" id="checkoutModal">
+    <div class="modal">
+      <div class="drawer-head"><h2>Order summary</h2><button class="close" data-close="checkoutModal">×</button></div>
+      <p class="sub">Choose how you want to pay. WhatsApp orders are saved before WhatsApp opens.</p>
+      <div id="checkoutSummary"></div>
+      <fieldset class="payment-methods">
+        <legend>Payment method</legend>
+        <label class="payment-option"><input type="radio" name="paymentMethod" value="delivery" checked><span><strong>Pay on delivery</strong><small>Pay when your laptop is delivered.</small></span></label>
+        <label class="payment-option"><input type="radio" name="paymentMethod" value="momo"><span><strong>MTN Mobile Money</strong><small>+233557071273 · Account name: MICHAEL BUKROH</small></span></label>
+        <label class="payment-option"><input type="radio" name="paymentMethod" value="whatsapp"><span><strong>WhatsApp payment</strong><small>Place your order to save it, then WhatsApp opens so you can confirm payment and delivery with the store. Do not pay until the store confirms.</small></span></label>
+      </fieldset>
+      <div class="notice payment-instructions" id="paymentInstructions"></div>
+      <div class="notice" id="orderBackendWarning" role="status" hidden></div>
+      <button class="primary-btn full" id="placeOrder" type="button">Place order</button>
+      <div class="notice payment-instructions" id="orderSubmitNotice" role="status" aria-live="polite" hidden></div>
+      <div class="whatsapp-order" id="orderActions" hidden>
+        <strong>Continue your order with the store</strong>
+        <p>Your order is not sent until you tap WhatsApp or email below and press Send in that app.</p>
+        <a class="whatsapp-link" id="whatsappOrder" href="#" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-icon" aria-hidden="true"><use href="#whatsappMark"></use></svg>Chat with me on WhatsApp</a>
+        <a class="whatsapp-link" id="emailOrder" href="#" style="margin-top:8px;background:#e6bd00;color:#17251f">Email the order to 07OMARMALIK@GMAIL.COM</a>
+        <button class="filter full" id="viewOrdersFromCheckout" type="button" style="margin-top:8px">View My Orders</button>
+      </div>
+      <button class="filter full" id="checkoutClose" style="margin-top:14px">Close</button>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="ordersModal" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+    <div class="modal">
+      <div class="drawer-head"><h2 id="ordersTitle">My orders</h2><button class="close" data-close="ordersModal" aria-label="Close my orders">×</button></div>
+      <p class="sub">Your orders and their latest store-confirmation status.</p>
+      <div class="notice" id="ordersSyncNotice" role="status" hidden></div>
+      <div id="ordersList"></div>
+    </div>
+  </div>
+
+  <div class="modal-wrap product-modal-wrap" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="modal product-modal">
+      <div class="drawer-head"><h2 id="productModalTitle">Laptop details</h2><button class="close" id="productModalClose" aria-label="Close laptop viewer">×</button></div>
+      <div id="productModalContent"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase_config.js"></script>
+  <script>
+    // EDIT THIS CONFIGURATION when you are ready to connect your real store.
+    const SUPABASE_SETTINGS=window.MOT_SUPABASE_CONFIG||{};
+    const STORE_CONFIG = {
+      currency: "AED",
+      whatsappNumber: "971505961730",
+      mtnMomoNumber: "+233557071273",
+      mtnMomoAccountName: "MICHAEL BUKROH",
+      storeEmail: "07OMARMALIK@GMAIL.COM",
+      supabaseUrl: SUPABASE_SETTINGS.url||"",
+      supabaseAnonKey: SUPABASE_SETTINGS.anonKey||""
+    };
+    const supabaseClient=STORE_CONFIG.supabaseUrl&&STORE_CONFIG.supabaseAnonKey&&window.supabase
+      ?window.supabase.createClient(STORE_CONFIG.supabaseUrl,STORE_CONFIG.supabaseAnonKey)
+      :null;
+    document.getElementById("footerWhatsApp").href=`https://wa.me/${STORE_CONFIG.whatsappNumber}`;
+    document.getElementById("floatingWhatsApp").href=`https://wa.me/${STORE_CONFIG.whatsappNumber}`;
+
+    const starterProducts = [
+      {id:1,name:"HP EliteBook 1040 G8 x360 | Intel Core i7",category:"Laptops",price:1200,oldPrice:null,badge:"Available now",description:"Intel Core i7-1185G7, 16GB RAM, 512GB NVMe SSD, 14-inch FHD touchscreen and 6-month warranty.",image:"images/2.png",images:[{src:"images/2.png",label:"Laptop open"},{src:"images/3.png",label:"x360 touchscreen view"},{src:"images/1.png",label:"Laptop closed"},{src:"images/4.png",label:"Specifications and price"}]}
+    ];
+    const galleryIndexes = {};
+    const detailGalleryIndexes = {};
+    let productModalReturnFocus = null;
+
+    const money = value => `${STORE_CONFIG.currency} ${Number(value).toFixed(2)}`;
+    const load = (key,fallback) => { try { const v=localStorage.getItem(key); return v?JSON.parse(v):fallback; } catch(e){return fallback;} };
+    const savedProducts=load("mot_laptops_only_products",starterProducts);
+    const removedProductIds=new Set();
+    let products=Array.isArray(savedProducts)?savedProducts.filter(product=>{
+      if(/\b830\s*G7\b/i.test(String(product&&product.name||""))){
+        if(product&&product.id!=null)removedProductIds.add(String(product.id));
+        return false;
+      }
+      return true;
+    }):starterProducts;
+    if(Array.isArray(savedProducts)&&products.length!==savedProducts.length){
+      localStorage.setItem("mot_laptops_only_products",JSON.stringify(products));
+    }
+    const savedFeaturedLaptop=products.find(p=>p.id===1);
+    if(savedFeaturedLaptop&&savedFeaturedLaptop.image&&savedFeaturedLaptop.image.includes("images.unsplash.com")){
+      Object.assign(savedFeaturedLaptop,starterProducts[0]);
+    }
+    let cart = load("mot_laptops_only_cart",[]);
+    let wishlist = load("mot_laptops_only_wishlist",[]);
+    if(removedProductIds.size){
+      if(Array.isArray(cart))cart=cart.filter(item=>!removedProductIds.has(String(item.id)));
+      if(Array.isArray(wishlist))wishlist=wishlist.filter(id=>!removedProductIds.has(String(id)));
+      localStorage.setItem("mot_laptops_only_cart",JSON.stringify(cart));
+      localStorage.setItem("mot_laptops_only_wishlist",JSON.stringify(wishlist));
+    }
+    let orderHistory = load("mot_laptops_order_requests",[]);
+    if(!Array.isArray(orderHistory))orderHistory=[];
+    let checkoutOrderDraft = null;
+    let activeCategory = "Laptops";
+    let searchTerm = "";
+
+    const grid = document.getElementById("productGrid");
+    function save(){localStorage.setItem("mot_laptops_only_products",JSON.stringify(products));localStorage.setItem("mot_laptops_only_cart",JSON.stringify(cart));localStorage.setItem("mot_laptops_only_wishlist",JSON.stringify(wishlist));localStorage.setItem("mot_laptops_order_requests",JSON.stringify(orderHistory));}
+    function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+    function productImages(product){return Array.isArray(product.images)&&product.images.length?product.images:[{src:product.image||"",label:product.name}];}
+    function primaryImage(product){return productImages(product)[0].src;}
+    function renderProductGallery(product){
+      const images=productImages(product);
+      const index=galleryIndexes[product.id]||0;
+      const image=images[index];
+      return `<div class="product-gallery">
+        <button type="button" class="zoom-trigger" data-view-product="${product.id}" aria-label="View ${escapeHTML(product.name)} larger"><img src="${escapeHTML(image.src)}" alt="${escapeHTML(product.name)} — ${escapeHTML(image.label)}"></button>
+        ${images.length>1?`<button class="gallery-nav gallery-prev" data-slide="${product.id}" data-direction="-1" aria-label="Previous image">‹</button><button class="gallery-nav gallery-next" data-slide="${product.id}" data-direction="1" aria-label="Next image">›</button><span class="gallery-count" aria-live="polite">${index+1} / ${images.length}</span><div class="gallery-dots" aria-label="Choose product image">${images.map((slide,slideIndex)=>`<button class="gallery-dot" data-slide-to="${product.id}" data-index="${slideIndex}" aria-label="Show ${escapeHTML(slide.label)}" aria-current="${slideIndex===index}"></button>`).join("")}</div>`:""}
+      </div>`;
+    }
+
+    function renderProductDetails(product){
+      const images=productImages(product);
+      const index=detailGalleryIndexes[product.id]||0;
+      const image=images[index];
+      document.getElementById("productModalTitle").textContent=product.name;
+      document.getElementById("productModalContent").innerHTML=`
+        <div class="product-modal-image">
+          <img src="${escapeHTML(image.src)}" alt="${escapeHTML(product.name)} — ${escapeHTML(image.label)}">
+          ${images.length>1?`<button class="gallery-nav gallery-prev" data-detail-slide="${product.id}" data-direction="-1" aria-label="Previous image">‹</button><button class="gallery-nav gallery-next" data-detail-slide="${product.id}" data-direction="1" aria-label="Next image">›</button><span class="gallery-count" aria-live="polite">${index+1} / ${images.length}</span><div class="gallery-dots" aria-label="Choose product image">${images.map((slide,slideIndex)=>`<button class="gallery-dot" data-detail-slide-to="${product.id}" data-index="${slideIndex}" aria-label="Show ${escapeHTML(slide.label)}" aria-current="${slideIndex===index}"></button>`).join("")}</div>`:""}
+        </div>
+        <div class="product-modal-details"><div><h3>${escapeHTML(product.name)}</h3><p>${escapeHTML(product.description||"Available now. Contact the store to confirm stock and delivery.")}</p><p class="zoom-hint">Use the arrows or dots to see more photos.</p></div><div class="product-modal-price">${money(product.price)}</div></div>`;
+    }
+
+    function openProductModal(id,trigger){
+      const product=products.find(item=>item.id===id);
+      if(!product)return;
+      detailGalleryIndexes[id]=galleryIndexes[id]||0;
+      productModalReturnFocus=trigger;
+      renderProductDetails(product);
+      document.getElementById("productModal").classList.add("show");
+      document.getElementById("productModalClose").focus();
+    }
+
+    function closeProductModal(){
+      document.getElementById("productModal").classList.remove("show");
+      if(productModalReturnFocus&&productModalReturnFocus.isConnected)productModalReturnFocus.focus();
+    }
+
+    function renderProducts(){
+      let list=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(`${p.name} ${p.category} ${p.description||""}`).toLowerCase().includes(searchTerm));
+      const sort=document.getElementById("sortSelect").value;
+      if(sort==="low")list.sort((a,b)=>a.price-b.price);
+      if(sort==="high")list.sort((a,b)=>b.price-a.price);
+      if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+      if(!list.length){grid.innerHTML='<div class="empty">No products found. Try another search or category.</div>';return;}
+      grid.innerHTML=list.map(p=>`
+        <article class="product">
+          <div class="product-image">
+            ${renderProductGallery(p)}
+            ${p.badge?`<span class="tag">${escapeHTML(p.badge)}</span>`:""}
+            <button class="heart ${wishlist.includes(p.id)?"liked":""}" data-wish="${p.id}" aria-label="Add to wishlist">${wishlist.includes(p.id)?"♥":"♡"}</button>
+          </div>
+          <div class="product-info">
+            <div class="product-category">${escapeHTML(p.category)}</div>
+            <h3>${escapeHTML(p.name)}</h3>
+            <div class="rating">★★★★★ <span>Store pick</span></div>
+            <div class="price-row"><span class="price">${money(p.price)}</span>${p.oldPrice?`<span class="old-price">${money(p.oldPrice)}</span>`:""}</div>
+            <div class="stock">● Available — confirm stock with store</div>
+            <button class="add-btn" data-add="${p.id}">＋ Add to cart</button>
+          </div>
+        </article>`).join("");
+    }
+    function setCategory(category){
+      activeCategory=category;
+      document.querySelectorAll("[data-category]").forEach(el=>el.classList.toggle("active",el.dataset.category===category));
+      renderProducts();
+    }
+    function updateCounts(){
+      document.getElementById("cartCount").textContent=cart.reduce((n,x)=>n+x.qty,0);
+      document.getElementById("wishCount").textContent=wishlist.length;
+      document.getElementById("orderCount").textContent=orderHistory.length;
+    }
+    function renderCart(){
+      const box=document.getElementById("cartItems");
+      if(!cart.length){box.innerHTML='<div class="empty" style="margin-top:20px">Your cart is empty.<br><br>Explore the products and add something you like.</div>';document.getElementById("cartTotal").textContent=money(0);return;}
+      box.innerHTML=cart.map(item=>{
+        const p=products.find(x=>x.id===item.id);if(!p)return "";
+        return `<div class="cart-item"><img src="${escapeHTML(primaryImage(p))}" alt=""><div><h4>${escapeHTML(p.name)}</h4><small>${money(p.price)}</small><div class="qty"><button data-qty="${p.id}" data-change="-1">−</button><span>${item.qty}</span><button data-qty="${p.id}" data-change="1">＋</button></div></div><button class="close" style="width:27px;height:27px" data-remove="${p.id}">×</button></div>`;
+      }).join("");
+      document.getElementById("cartTotal").textContent=money(cart.reduce((sum,item)=>{const p=products.find(x=>x.id===item.id);return sum+(p?p.price*item.qty:0)},0));
+    }
+    function openCart(){document.getElementById("cartOverlay").classList.add("show");renderCart();}
+    function addToCart(id){const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save();updateCounts();renderCart();}
+    function closeModal(id){document.getElementById(id).classList.remove("show");}
+    function orderTotal(){return cart.reduce((total,item)=>{const product=products.find(p=>p.id===item.id);return total+(product?product.price*item.qty:0)},0);}
+    function orderMessage(){
+      const method=document.querySelector('input[name="paymentMethod"]:checked').value;
+      const items=cart.map(item=>{const product=products.find(p=>p.id===item.id);return product?`• ${product.name} × ${item.qty} — ${money(product.price*item.qty)}`:"";}).filter(Boolean);
+      const payment=method==="momo"?`Payment: MTN Mobile Money to ${STORE_CONFIG.mtnMomoNumber}, account name ${STORE_CONFIG.mtnMomoAccountName}. I will confirm the order before sending payment.`:method==="whatsapp"?"Payment: I would like to discuss payment options with the store on WhatsApp. I will not send payment until the store confirms.":"Payment: Pay on delivery.";
+      const reference=checkoutOrderDraft?`${checkoutOrderDraft.localOnly?"WhatsApp draft reference":"Order reference"}: ${checkoutOrderDraft.id}\n`:"";
+      const offlineNote=checkoutOrderDraft&&checkoutOrderDraft.localOnly?"Note: This draft is not in the store's online order list yet. Please confirm you received it.":"";
+      return `Hello MIKETECHNOLOGY, I would like to place this order:\n${reference}${items.join("\n")}\nTotal: ${money(orderTotal())}\n${payment}\nPlease confirm availability and delivery details.${offlineNote?`\n${offlineNote}`:""}`;
+    }
+    function createOrderDraft(){
+      return {
+        id:`MOT-${Date.now()}`,
+        createdAt:new Date().toISOString(),
+        paymentMethod:document.querySelector('input[name="paymentMethod"]:checked').value,
+        items:cart.map(item=>{const product=products.find(p=>p.id===item.id);return product?{name:product.name,qty:item.qty,price:product.price}:null;}).filter(Boolean),
+        total:orderTotal(),
+        status:"Awaiting store confirmation",
+        channels:[]
+      };
+    }
+    function renderOrders(){
+      const box=document.getElementById("ordersList");
+      if(!orderHistory.length){box.innerHTML='<div class="empty">No saved order requests yet.</div>';return;}
+      box.innerHTML=orderHistory.map(order=>{
+        const method=order.paymentMethod==="momo"?"MTN Mobile Money":order.paymentMethod==="whatsapp"?"WhatsApp payment":"Pay on delivery";
+        const date=new Date(order.createdAt).toLocaleString();
+        const items=order.items.map(item=>`<li>${escapeHTML(item.name)} × ${item.qty} — ${money(item.price*item.qty)}</li>`).join("");
+        const status=order.status==="pending"?"Awaiting store confirmation":order.status==="confirmed"?"Confirmed":order.status==="rejected"?"Not accepted":order.status;
+        const localOnly=order.localOnly?'<p>This draft is saved on this device only. Send the WhatsApp message to place the order.</p>':"";
+        return `<article class="order-record"><div class="order-record-head"><strong>${escapeHTML(order.id)}</strong><span class="order-record-status">${escapeHTML(status)}</span></div><p>${escapeHTML(date)}</p><ul>${items}</ul><p class="order-record-total">Total: ${money(order.total)} · ${method}</p>${localOnly}</article>`;
+      }).join("");
+    }
+    async function refreshCustomerOrders(){
+      if(!supabaseClient)return;
+      const savedOrders=orderHistory.filter(order=>order.accessToken);
+      if(!savedOrders.length)return;
+      const notice=document.getElementById("ordersSyncNotice");
+      try{
+        for(const order of savedOrders){
+          const {data,error}=await supabaseClient.rpc("get_customer_order_status",{p_order_number:order.id,p_access_token:order.accessToken});
+          if(error)throw error;
+          const current=Array.isArray(data)?data[0]:data;
+          if(current){
+            order.status=current.status;
+            order.total=Number(current.total);
+            order.paymentMethod=current.payment_method;
+            order.items=current.items;
+            order.createdAt=current.created_at;
+          }
+        }
+        save();
+        notice.hidden=true;
+        renderOrders();
+      }catch(error){
+        console.error("Could not refresh customer order status:",error);
+        notice.textContent="Could not refresh order status. Check your internet connection and try again.";
+        notice.hidden=false;
+      }
+    }
+    function saveWhatsAppDraft(){
+      if(!checkoutOrderDraft)checkoutOrderDraft=createOrderDraft();
+      checkoutOrderDraft={...checkoutOrderDraft,paymentMethod:"whatsapp",localOnly:true,status:"Ready to send on WhatsApp"};
+      orderHistory=orderHistory.filter(order=>order.id!==checkoutOrderDraft.id);
+      orderHistory.unshift(checkoutOrderDraft);
+      save();
+      updateCounts();
+      renderOrders();
+    }
+    function openWhatsAppOrder(){
+      window.location.assign(document.getElementById("whatsappOrder").href);
+    }
+    async function submitCustomerOrder(){
+      const button=document.getElementById("placeOrder");
+      const notice=document.getElementById("orderSubmitNotice");
+      const method=document.querySelector('input[name="paymentMethod"]:checked').value;
+      if(!supabaseClient){
+        if(method==="whatsapp"){
+          saveWhatsAppDraft();
+          updateCheckoutPayment();
+          notice.textContent="Online order storage is unavailable. A draft was saved on this device. WhatsApp is opening; press Send there to place the order.";
+          notice.hidden=false;
+          openWhatsAppOrder();
+          return;
+        }
+        notice.textContent="Order storage is unavailable, so your order has not been placed. Please try again later or contact the store directly.";
+        notice.hidden=false;
+        return;
+      }
+      button.disabled=true;
+      notice.hidden=true;
+      try{
+        if(!checkoutOrderDraft)checkoutOrderDraft=createOrderDraft();
+        checkoutOrderDraft.paymentMethod=document.querySelector('input[name="paymentMethod"]:checked').value;
+        const {data,error}=await supabaseClient.rpc("create_customer_order",{
+          p_items:checkoutOrderDraft.items,
+          p_total:checkoutOrderDraft.total,
+          p_payment_method:checkoutOrderDraft.paymentMethod
+        });
+        if(error)throw error;
+        const created=Array.isArray(data)?data[0]:data;
+        if(!created)throw new Error("The database did not return an order reference.");
+        const savedOrder={...checkoutOrderDraft,id:created.order_number,accessToken:created.access_token,status:created.status,createdAt:created.created_at};
+        orderHistory=orderHistory.filter(order=>order.id!==checkoutOrderDraft.id);
+        checkoutOrderDraft=savedOrder;
+        orderHistory.unshift(savedOrder);
+        save();
+        updateCounts();
+        renderOrders();
+        updateCheckoutPayment();
+        if(method==="whatsapp"){
+          notice.textContent=`Order placed. Reference ${savedOrder.id}. Opening WhatsApp to confirm payment and delivery.`;
+          notice.hidden=false;
+          button.textContent="Order placed";
+          openWhatsAppOrder();
+          return;
+        }
+        notice.textContent=`Order received. Reference ${savedOrder.id}. Status: awaiting store confirmation. You can track it under My Orders.`;
+        notice.hidden=false;
+        document.getElementById("orderActions").hidden=false;
+        document.querySelector("#orderActions p").textContent="Your order is saved online. You can also send the details to the store by WhatsApp or email.";
+        button.textContent="Order placed";
+      }catch(error){
+        console.error("Could not submit order:",error);
+        const errorMessage=String(error&&error.message||"");
+        const details=error instanceof TypeError||/TypeError:\s*Failed to fetch/i.test(errorMessage)
+          ?"The online order service could not be reached."
+          :errorMessage||"The online order request failed.";
+        if(method==="whatsapp"){
+          saveWhatsAppDraft();
+          updateCheckoutPayment();
+          notice.textContent=`${details} The store could not confirm an online save. A draft was saved on this device. WhatsApp is opening; press Send there to place the order.`;
+          notice.hidden=false;
+          button.disabled=false;
+          openWhatsAppOrder();
+          return;
+        }
+        notice.textContent=`${details} Your order was not placed. Please try again or contact the store directly.`;
+        notice.hidden=false;
+        button.disabled=false;
+      }
+    }
+    function updateCheckoutPayment(){
+      const method=document.querySelector('input[name="paymentMethod"]:checked').value;
+      if(checkoutOrderDraft)checkoutOrderDraft.paymentMethod=method;
+      document.getElementById("paymentInstructions").textContent=method==="momo"
+        ?`MTN MoMo: ${STORE_CONFIG.mtnMomoNumber}. Account name: ${STORE_CONFIG.mtnMomoAccountName}. Please confirm your order and delivery details by WhatsApp or email before sending payment.`
+        :method==="whatsapp"
+          ?"Place your order to save it. WhatsApp will open next so you can confirm payment and delivery with the store. Do not send payment until the store confirms."
+          :"Pay when delivered. Please confirm laptop availability and any delivery charge with the store by WhatsApp or email.";
+      const message=orderMessage();
+      document.getElementById("whatsappOrder").href=`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      const subject=encodeURIComponent(`Laptop order ${checkoutOrderDraft?checkoutOrderDraft.id:""}`);
+      document.getElementById("emailOrder").href=`mailto:${STORE_CONFIG.storeEmail}?subject=${subject}&body=${encodeURIComponent(message)}`;
+      const button=document.getElementById("placeOrder");
+      if(!button.disabled&&button.textContent!=="Order placed"){
+        button.textContent="Place order";
+      }
+    }
+
+    grid.addEventListener("click",e=>{
+      const slide=e.target.closest("[data-slide]");
+      const slideTo=e.target.closest("[data-slide-to]");
+      if(slide||slideTo){
+        const control=slide||slideTo;
+        const product=products.find(p=>p.id===Number(control.dataset.slide||control.dataset.slideTo));
+        if(product){
+          const images=productImages(product);
+          const current=galleryIndexes[product.id]||0;
+          galleryIndexes[product.id]=slideTo?Number(slideTo.dataset.index):(current+Number(slide.dataset.direction)+images.length)%images.length;
+          renderProducts();
+        }
+        return;
+      }
+      const view=e.target.closest("[data-view-product]");
+      if(view){openProductModal(Number(view.dataset.viewProduct),view);return;}
+      const add=e.target.closest("[data-add]");if(add){addToCart(Number(add.dataset.add));add.textContent="✓ Added";setTimeout(()=>add.textContent="＋ Add to cart",900);}
+      const wish=e.target.closest("[data-wish]");if(wish){const id=Number(wish.dataset.wish);wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];save();updateCounts();renderProducts();}
+    });
+    document.getElementById("productModalClose").addEventListener("click",closeProductModal);
+    document.getElementById("productModal").addEventListener("click",e=>{
+      if(e.target.id==="productModal"){closeProductModal();return;}
+      const slide=e.target.closest("[data-detail-slide]");
+      const slideTo=e.target.closest("[data-detail-slide-to]");
+      if(!slide&&!slideTo)return;
+      const control=slide||slideTo;
+      const product=products.find(item=>item.id===Number(control.dataset.detailSlide||control.dataset.detailSlideTo));
+      if(!product)return;
+      const images=productImages(product);
+      const current=detailGalleryIndexes[product.id]||0;
+      detailGalleryIndexes[product.id]=slideTo?Number(slideTo.dataset.index):(current+Number(slide.dataset.direction)+images.length)%images.length;
+      renderProductDetails(product);
+    });
+    document.addEventListener("keydown",e=>{
+      if(e.key==="Escape"&&document.getElementById("productModal").classList.contains("show"))closeProductModal();
+    });
+    document.getElementById("cartItems").addEventListener("click",e=>{
+      const q=e.target.closest("[data-qty]");const r=e.target.closest("[data-remove]");
+      if(q){const item=cart.find(x=>x.id===Number(q.dataset.qty));if(item){item.qty+=Number(q.dataset.change);if(item.qty<=0)cart=cart.filter(x=>x!==item);}}
+      if(r)cart=cart.filter(x=>x.id!==Number(r.dataset.remove));
+      save();updateCounts();renderCart();
+    });
+    document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();searchTerm=document.getElementById("searchInput").value.trim().toLowerCase();renderProducts();document.getElementById("products").scrollIntoView();});
+    document.getElementById("searchInput").addEventListener("input",e=>{searchTerm=e.target.value.trim().toLowerCase();renderProducts();});
+    document.getElementById("sortSelect").addEventListener("change",renderProducts);
+    document.querySelectorAll("[data-category]").forEach(el=>el.addEventListener("click",()=>setCategory(el.dataset.category)));
+    document.getElementById("cartOpen").addEventListener("click",openCart);
+    document.getElementById("cartClose").addEventListener("click",()=>document.getElementById("cartOverlay").classList.remove("show"));
+    document.getElementById("cartOverlay").addEventListener("click",e=>{if(e.target.id==="cartOverlay")e.currentTarget.classList.remove("show");});
+    document.getElementById("wishlistOpen").addEventListener("click",()=>{activeCategory="Laptops";searchTerm="";document.getElementById("searchInput").value="";const ids=new Set(wishlist);const list=products.filter(p=>ids.has(p.id));grid.innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-image"><img src="${escapeHTML(primaryImage(p))}" alt=""></div><div class="product-info"><div class="product-category">${escapeHTML(p.category)}</div><h3>${escapeHTML(p.name)}</h3><div class="price-row"><span class="price">${money(p.price)}</span></div><button class="add-btn" data-add="${p.id}">＋ Add to cart</button><button class="filter" style="width:100%;margin-top:7px" data-wish="${p.id}">Remove from wishlist</button></div></article>`).join(""):'<div class="empty">Your wishlist is empty.</div>';document.getElementById("products").scrollIntoView();});
+    document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
+    document.querySelectorAll(".modal-wrap").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show");}));
+    document.getElementById("checkoutBtn").addEventListener("click",()=>{
+      if(!cart.length){alert("Your cart is empty.");return;}
+      checkoutOrderDraft=createOrderDraft();
+      document.getElementById("orderActions").hidden=true;
+      document.getElementById("orderSubmitNotice").hidden=true;
+      const backendWarning=document.getElementById("orderBackendWarning");
+      backendWarning.textContent="Online order storage is unavailable. WhatsApp orders will be saved as drafts on this device; send the WhatsApp message to place one.";
+      backendWarning.hidden=Boolean(supabaseClient);
+      const placeOrder=document.getElementById("placeOrder");
+      placeOrder.disabled=false;
+      placeOrder.textContent="Place order";
+      const summary=cart.map(item=>{const p=products.find(x=>x.id===item.id);return p?`<p style="display:flex;justify-content:space-between;font-size:13px"><span>${escapeHTML(p.name)} × ${item.qty}</span><strong>${money(p.price*item.qty)}</strong></p>`:"";}).join("");
+      document.getElementById("checkoutSummary").innerHTML=summary+`<hr><p style="display:flex;justify-content:space-between;font-weight:900"><span>Total</span><span>${money(orderTotal())}</span></p>`;
+      document.getElementById("checkoutModal").classList.add("show");
+      updateCheckoutPayment();
+    });
+    document.getElementById("checkoutClose").addEventListener("click",()=>closeModal("checkoutModal"));
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(input=>input.addEventListener("change",updateCheckoutPayment));
+    document.getElementById("placeOrder").addEventListener("click",submitCustomerOrder);
+    document.getElementById("ordersOpen").addEventListener("click",()=>{
+      renderOrders();
+      document.getElementById("ordersModal").classList.add("show");
+      refreshCustomerOrders();
+    });
+    document.getElementById("viewOrdersFromCheckout").addEventListener("click",()=>{
+      renderOrders();
+      document.getElementById("ordersModal").classList.add("show");
+      refreshCustomerOrders();
+    });
+    if(supabaseClient){
+      setInterval(refreshCustomerOrders,15000);
+    }
+    const laptopBanner=document.getElementById("laptopBanner");
+    const bannerSlides=[...laptopBanner.querySelectorAll(".hero-slide")];
+    const bannerDots=[...laptopBanner.querySelectorAll(".hero-slider-dot")];
+    let activeBannerSlide=0;
+    function showBannerSlide(index){
+      activeBannerSlide=(index+bannerSlides.length)%bannerSlides.length;
+      bannerSlides.forEach((slide,slideIndex)=>{
+        const isActive=slideIndex===activeBannerSlide;
+        slide.classList.toggle("is-active",isActive);
+        slide.setAttribute("aria-hidden",String(!isActive));
+      });
+      bannerDots.forEach((dot,dotIndex)=>dot.setAttribute("aria-current",String(dotIndex===activeBannerSlide)));
+    }
+    laptopBanner.querySelector(".hero-slider-prev").addEventListener("click",()=>showBannerSlide(activeBannerSlide-1));
+    laptopBanner.querySelector(".hero-slider-next").addEventListener("click",()=>showBannerSlide(activeBannerSlide+1));
+    bannerDots.forEach((dot,index)=>dot.addEventListener("click",()=>showBannerSlide(index)));
+    if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      setInterval(()=>showBannerSlide(activeBannerSlide+1),4000);
+    }
+    document.getElementById("newsletterForm").addEventListener("submit",e=>{e.preventDefault();alert("Thanks for your interest! Connect an email marketing service to collect subscriptions.");e.target.reset();});
+    document.getElementById("newsletterForm").addEventListener("submit",e=>{e.preventDefault();alert("Thanks for your interest! Connect an email marketing service to collect subscriptions.");e.target.reset();});
+    document.getElementById("year").textContent=new Date().getFullYear();
+    setCategory("Laptops");updateCounts();
+  </script>
+</body>
+</html>

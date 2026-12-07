@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Owner Portal | MIKETECHNOLOGY</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b110d;--sidebar:#111b14;--panel:#151f18;--line:#29382d;--text:#f2f6f2;--muted:#a1afa4;--green:#25d366;--yellow:#ffd400;--red:#ff8278}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,Helvetica,sans-serif}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    button:disabled{opacity:.6;cursor:wait}
+    .app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+    .sidebar{background:var(--sidebar);border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;gap:34px}
+    .brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none}
+    .brand-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--yellow);color:#172019;font-size:20px;font-weight:900}
+    .brand-name{font-size:13px;font-weight:900;letter-spacing:.08em}
+    .brand-caption{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;margin-top:3px}
+    .nav-label,.eyebrow{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .side-link{display:flex;align-items:center;gap:11px;margin-top:10px;padding:11px 12px;border:1px solid #34543d;border-radius:10px;background:#1a2a1e;color:#b9f4ca;text-decoration:none;font-weight:700}
+    .side-link:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #25d36680}
+    .sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}
+    .secure-label{display:flex;align-items:center;gap:8px;color:#b9f4ca;font-size:11px;font-weight:800;letter-spacing:.08em}
+    .secure-label:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+    .workspace{min-width:0}
+    .topbar{min-height:76px;margin:0;padding:16px clamp(18px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);background:#0e1611}
+    .topbar-title{font-size:13px;font-weight:700;margin-top:3px}
+    .topbar-actions,.page-actions,.actions{display:flex;align-items:center;gap:10px}
+    .owner-email{color:var(--muted);font-size:12px}
+    main{max-width:1300px;margin:0 auto;padding:clamp(20px,4vw,48px)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(27px,3vw,36px);line-height:1.15;letter-spacing:-.04em;margin-bottom:8px}
+    h2{font-size:17px;margin-bottom:0}
+    p{color:var(--muted);line-height:1.65}
+    .page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:26px}
+    .page-heading p{margin:0}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 15px;border:1px solid transparent;border-radius:9px;font:800 13px Arial,Helvetica,sans-serif;text-decoration:none;transition:background .15s ease,transform .15s ease}
+    .button:hover{transform:translateY(-1px)}
+    .primary{background:var(--green);color:#092012}
+    .primary:hover{background:#42e47d}
+    .secondary{background:#1b2820;color:var(--text);border-color:#35443a}
+    .secondary:hover{background:#24342a}
+    .confirm{background:var(--yellow);color:#172019}
+    .confirm:hover{background:#ffe04d}
+    .reject{background:#402322;color:#ffd9d6;border-color:#65403c}
+    .reject:hover{background:#59302c}
+    .login-card,.panel{background:linear-gradient(145deg,#17231a,#121a15);border:1px solid var(--line);border-radius:16px}
+    .login-card{max-width:620px;margin:5vh auto;padding:clamp(24px,5vw,42px);box-shadow:0 24px 70px #0005}
+    .login-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid #36533d;border-radius:14px;background:#1c3222;color:var(--green);font-size:21px;margin-bottom:22px}
+    .login-card h1{font-size:29px}
+    .login-card p{max-width:470px}
+    .login-card .button{margin-top:8px;min-width:240px}
+    .login-email{color:var(--text);word-break:break-word}
+    .login-foot{margin:18px 0 0;font-size:12px}
+    .notice{padding:12px 15px;border:1px solid #31543a;border-radius:10px;background:#14251a;color:#c5f3ce;margin:0 0 20px;line-height:1.5}
+    .notice.error{border-color:#683c38;background:#2c1c1b;color:#ffc5bf}
+    .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px}
+    .metric{padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
+    .metric-label{color:var(--muted);font-size:12px;font-weight:700}
+    .metric-value{font-size:29px;font-weight:800;letter-spacing:-.04em;margin-top:8px}
+    .metric-mark{float:right;width:9px;height:9px;border-radius:50%;background:var(--green);margin-top:5px}
+    .metric.pending .metric-mark{background:var(--yellow)}
+    .metric.confirmed .metric-mark{background:#72b9ff}
+    .panel{overflow:hidden;padding:0;margin:0}
+    .panel-head{padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line)}
+    .panel-head p{margin:4px 0 0;font-size:12px}
+    .toolbar{padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line)}
+    .filters{display:flex;flex-wrap:wrap;gap:7px}
+    .filter-button{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font-size:12px;font-weight:700}
+    .filter-button:hover{background:#1a271e;color:var(--text)}
+    .filter-button.active{background:#1b3021;border-color:#31543a;color:#c9f5d2}
+    .filter-count{min-width:19px;padding:1px 5px;border-radius:10px;background:#29372d;color:#d9e3dc;text-align:center;font-size:10px}
+    .search{width:min(260px,100%);height:38px;padding:0 12px;border:1px solid #35443a;border-radius:8px;background:#0e1611;color:var(--text);outline:none}
+    .search:focus{border-color:#48a967;box-shadow:0 0 0 3px #25d36620}
+    .order-list{padding:16px}
+    .order-card{border:1px solid var(--line);border-radius:12px;background:#111a14;padding:18px 20px;margin-bottom:12px}
+    .order-card:last-child{margin-bottom:0}
+    .order-top,.order-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .order-code{font-size:14px;font-weight:900;letter-spacing:.04em}
+    .order-date{font-size:11px;color:var(--muted);margin-top:4px}
+    .order-details{display:grid;grid-template-columns:minmax(220px,2fr) minmax(130px,1fr) minmax(120px,1fr);gap:18px;padding:17px 0}
+    .detail-label{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}
+    .detail-value{font-size:13px;font-weight:700}
+    .item-list{list-style:none;padding:0;margin:0;color:#dce7df;font-size:12px}
+    .item-list li+li{margin-top:5px}
+    .order-bottom{padding-top:13px;border-top:1px solid #26352a}
+    .payment-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid #35443a;border-radius:20px;color:#cbd8ce;font-size:11px}
+    .payment-pill:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--yellow)}
+    .status-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #574c2c;border-radius:20px;background:#292416;color:#ffe58a;font-size:11px;font-weight:800;white-space:nowrap}
+    .status-badge:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--yellow)}
+    .status-badge.confirmed{border-color:#31513d;background:#18291e;color:#b8f1c5}
+    .status-badge.confirmed:before{background:var(--green)}
+    .status-badge.rejected{border-color:#593735;background:#2d1d1c;color:#ffc0ba}
+    .status-badge.rejected:before{background:var(--red)}
+    .empty{text-align:center;padding:52px 20px;border:0;border-radius:0;color:var(--muted)}
+    .empty strong{display:block;color:var(--text);font-size:15px;margin-bottom:6px}
+    @media(max-width:850px){.app{grid-template-columns:76px minmax(0,1fr)}.sidebar{align-items:center;padding:22px 10px}.brand{justify-content:center}.brand-copy,.nav-label,.side-link span,.sidebar-foot .foot-copy{display:none}.side-link{width:46px;height:46px;justify-content:center;padding:0;font-size:0}.sidebar-foot{width:100%;display:flex;justify-content:center}.metrics{gap:9px}.metric{padding:16px}.order-details{grid-template-columns:minmax(180px,2fr) minmax(110px,1fr) minmax(100px,1fr);gap:12px}}
+    @media(max-width:600px){.app{display:block}.sidebar{display:none}.topbar{min-height:64px;padding:12px 16px}.owner-email{display:none}main{padding:22px 14px}.page-heading{align-items:flex-start;flex-direction:column}.page-actions{width:100%}.page-actions .button{flex:1}.metrics{grid-template-columns:1fr 1fr}.metric:last-child{grid-column:1/-1}.metric-value{font-size:25px}.panel-head{padding:17px}.toolbar{align-items:stretch;flex-direction:column;padding:14px 17px}.search{width:100%}.order-list{padding:10px}.order-card{padding:15px}.order-details{grid-template-columns:1fr 1fr}.order-details .items-detail{grid-column:1/-1}.order-bottom{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions .button{flex:1}.login-card{margin:4vh auto}.login-card .button{width:100%}}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" id="brandLink" href="https://miketech-1.vercel.app/" aria-label="MIKETECHNOLOGY owner portal">
+        <span class="brand-mark">M</span>
+        <span class="brand-copy"><span class="brand-name">MIKETECHNOLOGY</span><span class="brand-caption">OWNER PORTAL</span></span>
+      </a>
+      <div>
+        <div class="nav-label">WORKSPACE</div>
+        <a class="side-link" href="#orders"><span>Order management</span></a>
+      </div>
+      <div class="sidebar-foot">
+        <div><span class="secure-label">SECURE WORKSPACE</span><div class="foot-copy">Owner access only</div></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div><div class="eyebrow">MIKETECHNOLOGY</div><div class="topbar-title">Owner order management</div></div>
+        <div class="topbar-actions">
+          <span class="owner-email" id="ownerIdentity"></span>
+          <a class="button secondary" id="storeLink" href="https://miketech-1.vercel.app/">View storefront</a>
+          <button class="button secondary" id="signOut" type="button" hidden>Sign out</button>
+        </div>
+      </header>
+      <main>
+        <section class="login-card" id="loginPanel" hidden>
+          <div class="login-icon" aria-hidden="true">M</div>
+          <div class="eyebrow">SECURE OWNER ACCESS</div>
+          <h1>Welcome to your owner portal</h1>
+          <p>Sign in to review incoming orders and update customers on their order status. A secure sign-in link will be sent to <strong class="login-email">07OMARMALIK@GMAIL.COM</strong>.</p>
+          <button class="button primary" id="sendSignIn" type="button">Send secure sign-in link</button>
+          <p class="login-foot">This workspace is for the verified store owner. Keep your sign-in link private.</p>
+        </section>
+
+        <section id="dashboardPanel" hidden>
+          <div class="page-heading">
+            <div><div class="eyebrow">ORDER MANAGEMENT</div><h1>Your orders</h1><p>Review new orders and keep each customer up to date.</p></div>
+            <div class="page-actions"><button class="button secondary" id="refreshOrders" type="button">Refresh orders</button></div>
+          </div>
+          <div class="notice" id="statusMessage" role="status" aria-live="polite" hidden></div>
+          <div class="metrics" aria-label="Order summary">
+            <article class="metric"><span class="metric-mark"></span><div class="metric-label">Total orders</div><div class="metric-value" id="totalOrders">0</div></article>
+            <article class="metric pending"><span class="metric-mark"></span><div class="metric-label">Awaiting your review</div><div class="metric-value" id="pendingOrders">0</div></article>
+            <article class="metric confirmed"><span class="metric-mark"></span><div class="metric-label">Confirmed orders</div><div class="metric-value" id="confirmedOrders">0</div></article>
+          </div>
+          <section class="panel" id="orders">
+            <div class="panel-head"><div><h2>Order inbox</h2><p>Most recent orders appear first.</p></div></div>
+            <div class="toolbar">
+              <div class="filters" role="group" aria-label="Filter orders">
+                <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count" id="countAll">0</span></button>
+                <button class="filter-button" type="button" data-filter="pending" aria-pressed="false">Pending <span class="filter-count" id="countPending">0</span></button>
+                <button class="filter-button" type="button" data-filter="confirmed" aria-pressed="false">Confirmed <span class="filter-count" id="countConfirmed">0</span></button>
+                <button class="filter-button" type="button" data-filter="rejected" aria-pressed="false">Rejected <span class="filter-count" id="countRejected">0</span></button>
+              </div>
+              <input class="search" id="orderSearch" type="search" placeholder="Search order number" aria-label="Search order number">
+            </div>
+            <div class="order-list" id="orderList" aria-live="polite"></div>
+          </section>
+        </section>
+        <div class="notice" id="loginMessage" role="status" aria-live="polite" hidden></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase_config.js"></script>
+  <script>
+    const config=window.MOT_SUPABASE_CONFIG||{};
+    const client=config.url&&config.anonKey&&window.supabase
+      ?window.supabase.createClient(config.url,config.anonKey)
+      :null;
+    const statusMessage=document.getElementById("statusMessage");
+    const loginMessage=document.getElementById("loginMessage");
+    const loginPanel=document.getElementById("loginPanel");
+    const dashboardPanel=document.getElementById("dashboardPanel");
+    document.getElementById("storeLink").href=config.storefrontUrl||"/";
+    document.getElementById("brandLink").href=config.storefrontUrl||"/";
+    const signOutButton=document.getElementById("signOut");
+    let ordersCache=[];
+    let activeFilter="all";
+    let orderQuery="";
+
+    function showMessage(message,isError){
+      statusMessage.textContent=message;
+      statusMessage.classList.toggle("error",Boolean(isError));
+      statusMessage.hidden=!message;
+    }
+    function showLoginMessage(message,isError){
+      loginMessage.textContent=message;
+      loginMessage.classList.toggle("error",Boolean(isError));
+      loginMessage.hidden=!message;
+    }
+    function escapeHTML(value){
+      return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    }
+    function money(value){return `AED ${Number(value).toFixed(2)}`;}
+    function orderStatus(status){
+      if(status==="confirmed")return {label:"Confirmed",className:"confirmed"};
+      if(status==="rejected")return {label:"Rejected",className:"rejected"};
+      return {label:"Awaiting review",className:"pending"};
+    }
+    function updateSummary(){
+      const count=status=>ordersCache.filter(order=>order.status===status).length;
+      document.getElementById("totalOrders").textContent=ordersCache.length;
+      document.getElementById("pendingOrders").textContent=count("pending");
+      document.getElementById("confirmedOrders").textContent=count("confirmed");
+      document.getElementById("countAll").textContent=ordersCache.length;
+      document.getElementById("countPending").textContent=count("pending");
+      document.getElementById("countConfirmed").textContent=count("confirmed");
+      document.getElementById("countRejected").textContent=count("rejected");
+    }
+    function renderOrders(){
+      const box=document.getElementById("orderList");
+      const orders=ordersCache.filter(order=>(activeFilter==="all"||order.status===activeFilter)
+        &&String(order.order_number||"").toLowerCase().includes(orderQuery));
+      if(!orders.length){
+        box.innerHTML=ordersCache.length
+          ?'<div class="empty"><strong>No matching orders</strong>Try another status filter or search term.</div>'
+          :'<div class="empty"><strong>Your order inbox is clear</strong>New customer orders will appear here.</div>';
+        return;
+      }
+      box.innerHTML=orders.map(order=>{
+        const status=orderStatus(order.status);
+        const method=order.payment_method==="momo"?"MTN Mobile Money":order.payment_method==="whatsapp"?"WhatsApp payment":"Pay on delivery";
+        const items=(Array.isArray(order.items)?order.items:[]).map(item=>`<li>${escapeHTML(item.name)} × ${Number(item.qty)||0} — ${money((Number(item.price)||0)*(Number(item.qty)||0))}</li>`).join("");
+        const createdAt=new Date(order.created_at);
+        const createdLabel=Number.isNaN(createdAt.getTime())?"Date unavailable":createdAt.toLocaleString();
+        const actions=order.status==="pending"
+          ?`<div class="actions"><button class="button confirm" data-order="${escapeHTML(order.order_number)}" data-status="confirmed">Confirm order</button><button class="button reject" data-order="${escapeHTML(order.order_number)}" data-status="rejected">Reject</button></div>`
+          :"";
+        return `<article class="order-card"><div class="order-top"><div><div class="order-code">${escapeHTML(order.order_number)}</div><div class="order-date">${escapeHTML(createdLabel)}</div></div><span class="status-badge ${status.className}">${status.label}</span></div><div class="order-details"><div class="items-detail"><span class="detail-label">Items</span><ul class="item-list">${items||"<li>Item details unavailable</li>"}</ul></div><div><span class="detail-label">Payment</span><span class="payment-pill">${method}</span></div><div><span class="detail-label">Order total</span><span class="detail-value">${money(order.total)}</span></div></div><div class="order-bottom"><div>${actions?"":`<span class="payment-pill">Order ${status.label.toLowerCase()}</span>`}</div>${actions}</div></article>`;
+      }).join("");
+    }
+    async function refreshSession(){
+      if(!client){
+        loginPanel.hidden=true;
+        dashboardPanel.hidden=true;
+        signOutButton.hidden=true;
+        document.getElementById("ownerIdentity").textContent="";
+        showLoginMessage("Owner portal is not configured. Check supabase_config.js and the Supabase setup guide.",true);
+        return;
+      }
+      try{
+        const {data,error}=await client.auth.getSession();
+        if(error)throw error;
+        const email=data.session?.user?.email?.toLowerCase();
+        if(email!==String(config.ownerEmail||"").toLowerCase()){
+          dashboardPanel.hidden=true;
+          loginPanel.hidden=false;
+          signOutButton.hidden=true;
+          document.getElementById("ownerIdentity").textContent="";
+          showMessage("");
+          showLoginMessage(email?"This account is not authorized to view orders.":"",Boolean(email));
+          return;
+        }
+        loginPanel.hidden=true;
+        dashboardPanel.hidden=false;
+        signOutButton.hidden=false;
+        document.getElementById("ownerIdentity").textContent=email;
+        showLoginMessage("");
+        showMessage(`Signed in as ${email}.`);
+        await loadOrders();
+      }catch(error){
+        console.error("Could not check owner session:",error);
+        loginPanel.hidden=false;
+        dashboardPanel.hidden=true;
+        signOutButton.hidden=true;
+        document.getElementById("ownerIdentity").textContent="";
+        showLoginMessage(`Could not check sign-in: ${error.message||"Try again."}`,true);
+      }
+    }
+    async function loadOrders(){
+      const refreshButton=document.getElementById("refreshOrders");
+      refreshButton.disabled=true;
+      try{
+        const {data,error}=await client.from("orders")
+          .select("order_number,created_at,status,payment_method,items,total")
+          .order("created_at",{ascending:false})
+          .limit(100);
+        if(error)throw error;
+        ordersCache=data||[];
+        updateSummary();
+        renderOrders();
+      }catch(error){
+        console.error("Could not load owner orders:",error);
+        showMessage(`Could not load orders: ${error.message||"Check your connection and try again."}`,true);
+      }finally{
+        refreshButton.disabled=false;
+      }
+    }
+    async function updateOrder(orderNumber,status,button){
+      button.disabled=true;
+      try{
+        const {error}=await client.rpc("owner_update_order_status",{p_order_number:orderNumber,p_status:status});
+        if(error)throw error;
+        showMessage(status==="confirmed"?`${orderNumber} confirmed.`:`${orderNumber} rejected.`);
+        await loadOrders();
+      }catch(error){
+        console.error("Could not update order status:",error);
+        showMessage(`Could not update order: ${error.message||"Try again."}`,true);
+        button.disabled=false;
+      }
+    }
+
+    document.getElementById("sendSignIn").addEventListener("click",async event=>{
+      const button=event.currentTarget;
+      button.disabled=true;
+      showLoginMessage("Sending secure sign-in link...");
+      try{
+        const {error}=await client.auth.signInWithOtp({
+          email:config.ownerEmail,
+          options:{emailRedirectTo:config.ownerUrl,shouldCreateUser:true}
+        });
+        if(error)throw error;
+        showLoginMessage(`Sign-in link sent to ${config.ownerEmail}. Open the latest email on this device to return to your owner portal.`);
+      }catch(error){
+        console.error("Could not send owner sign-in link:",error);
+        showLoginMessage(`Could not send sign-in link: ${error.message||"Check Supabase Auth URL settings."}`,true);
+      }finally{
+        button.disabled=false;
+      }
+    });
+    document.getElementById("refreshOrders").addEventListener("click",loadOrders);
+    document.getElementById("signOut").addEventListener("click",async()=>{
+      const {error}=await client.auth.signOut();
+      if(error){showMessage(`Could not sign out: ${error.message}`,true);return;}
+      await refreshSession();
+    });
+    document.getElementById("orderList").addEventListener("click",event=>{
+      const button=event.target.closest("[data-status]");
+      if(button)updateOrder(button.dataset.order,button.dataset.status,button);
+    });
+    document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{
+      activeFilter=button.dataset.filter;
+      document.querySelectorAll("[data-filter]").forEach(filterButton=>{
+        const active=filterButton===button;
+        filterButton.classList.toggle("active",active);
+        filterButton.setAttribute("aria-pressed",String(active));
+      });
+      renderOrders();
+    }));
+    document.getElementById("orderSearch").addEventListener("input",event=>{
+      orderQuery=event.currentTarget.value.trim().toLowerCase();
+      renderOrders();
+    });
+    if(client){
+      client.auth.onAuthStateChange(()=>setTimeout(refreshSession,0));
+      setInterval(()=>{
+        if(!dashboardPanel.hidden)loadOrders();
+      },30000);
+    }
+    refreshSession();
+  </script>
+</body>
+</html>
