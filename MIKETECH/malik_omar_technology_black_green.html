@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Shop quality laptops and tablets at MIKELITECH.">
-  <link rel="icon" href="images/miss-berry-favicon.ico" type="image/x-icon">
+  <link rel="icon" href="images/mikelitech-neon-logo.png" type="image/png">
   <title>MIKELITECH | Laptops &amp; Tablets</title>
   <style>
     :root {
@@ -92,6 +92,7 @@
     .product-category{font-size:10px;color:#999;text-transform:uppercase;letter-spacing:1px;font-weight:800}
     .product h3{font-size:14px;line-height:1.4;margin:7px 0 8px;min-height:39px}
     .product-description{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:32px;margin:0;color:var(--muted);font-size:11px;line-height:1.45}
+    .product-description.specifications{color:#008da3;font-weight:700}
     .rating{font-size:11px;color:#e69b19}
     .rating span{color:#888;margin-left:4px}
     .price-row{display:flex;align-items:baseline;gap:8px;margin:10px 0}
@@ -146,7 +147,7 @@
     .announcement{background:#0d3524;color:#fff}
     .announcement strong{color:#a9edc5}
     .header{background:#fff;box-shadow:0 3px 18px rgba(18,76,49,.07)}
-    .brand-mark{background:linear-gradient(135deg,#20a66b,#087342);color:#fff;box-shadow:0 5px 14px #138a5533;border:0}
+    .brand-mark{background:#07131a;box-shadow:0 5px 14px #00d9ff33;border:1px solid #00d9ff55}
     .brand-name{color:#17251f}
     .brand-name small{color:#138a55}
     .search{background:#f4f8f5;border-color:#e1ebe4}
@@ -243,6 +244,7 @@
     .rating span{color:#a1b2a8}
     .old-price{color:#899b90}
     .stock{color:#53d994}
+    .product-description.specifications{color:#4de7ff}
     .add-btn{background:#ffd400;color:#1a1a1a;border:1px solid #e6bd00}
     .add-btn:hover{background:#e6bd00;color:#111}
     .empty{background:#111a15;border-color:#34483a;color:#a1b2a8}
@@ -339,7 +341,7 @@
   <header class="header">
     <div class="header-main">
       <a class="brand" href="#">
-        <img class="brand-mark" src="images/miss-berry-logo.png" alt="Miss Berry emblem">
+        <img class="brand-mark" src="images/mikelitech-neon-logo.png" alt="MIKELITECH logo">
         <div class="brand-name">MIKELITECH<small>QUALITY LAPTOPS • UAE</small></div>
       </a>
       <form class="search" id="searchForm">
@@ -472,7 +474,7 @@
 
   <footer id="about">
     <div class="footer-inner">
-      <div><a class="brand" href="#"><img class="brand-mark" src="images/miss-berry-logo.png" alt="Miss Berry emblem"><div class="brand-name">MIKELITECH<small>QUALITY LAPTOPS • GHANA - UAE </small></div></a><p>Your destination for quality laptops at smart prices. Based in the UAE.</p></div>
+      <div><a class="brand" href="#"><img class="brand-mark" src="images/mikelitech-neon-logo.png" alt="MIKELITECH logo"><div class="brand-name">MIKELITECH<small>QUALITY LAPTOPS • GHANA - UAE </small></div></a><p>Your destination for quality laptops at smart prices. Based in the UAE.</p></div>
       <div><h4>Customer care</h4><p><a href="#products">Shop products</a><br><a href="#about">About us</a><br><a href="#" id="footerWhatsApp" class="whatsapp-contact"><svg class="whatsapp-icon" aria-hidden="true"><use href="#whatsappMark"></use></svg>Chat with me on WhatsApp</a></p></div>
       <div><h4>Store information</h4><p>United Arab Emirates<br>Prices displayed in AED<br>© <span id="year"></span> MIKELITECH</p></div>
     </div>
@@ -657,7 +659,7 @@
           <div class="product-info">
             <div class="product-category">${escapeHTML(p.category)}</div>
             <h3>${escapeHTML(p.name)}</h3>
-            <p class="product-description">${escapeHTML(p.description||"")}</p>
+            <p class="product-description${p.id===2?" specifications":""}">${escapeHTML(p.description||"")}</p>
             <div class="rating">★★★★★ <span>Store pick</span></div>
             <div class="price-row"><span class="price">${money(p.price)}</span>${p.oldPrice?`<span class="old-price">${money(p.oldPrice)}</span>`:""}</div>
             <div class="stock">● Available — confirm stock with store</div>

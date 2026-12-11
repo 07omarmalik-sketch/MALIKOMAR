@@ -15,7 +15,7 @@
     .app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
     .sidebar{background:var(--sidebar);border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;gap:34px}
     .brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none}
-    .brand-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--yellow);color:#172019;font-size:20px;font-weight:900}
+    .brand-mark{width:42px;height:42px;border-radius:12px;object-fit:cover;background:#07131a;border:1px solid #00d9ff55;box-shadow:0 0 14px #00d9ff33}
     .brand-name{font-size:13px;font-weight:900;letter-spacing:.08em}
     .brand-caption{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;margin-top:3px}
     .nav-label,.eyebrow{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
@@ -105,7 +105,7 @@
   <div class="app">
     <aside class="sidebar">
       <a class="brand" id="brandLink" href="https://miketech-1.vercel.app/" aria-label="MIKELITECH owner portal">
-        <span class="brand-mark">M</span>
+        <img class="brand-mark" src="images/mikelitech-neon-logo.png" alt="MIKELITECH logo">
         <span class="brand-copy"><span class="brand-name">MIKELITECH</span><span class="brand-caption">OWNER PORTAL</span></span>
       </a>
       <div>
