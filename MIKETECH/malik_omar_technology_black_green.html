@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Shop quality laptops and tablets at MIKETECHNOLOGY.">
+  <meta name="description" content="Shop quality laptops and tablets at MIKELITECH.">
   <link rel="icon" href="images/miss-berry-favicon.ico" type="image/x-icon">
-  <title>MIKETECHNOLOGY | Laptops &amp; Tablets</title>
+  <title>MIKELITECH | Laptops &amp; Tablets</title>
   <style>
     :root {
       --ink:#202124; --muted:#6b7280; --orange:#f36b21; --orange-dark:#d95312;
@@ -335,12 +335,12 @@
   </style>
 </head>
 <body>
-  <div class="announcement">WELCOME TO MIKETECHNOLOGY <strong>• Quality laptops. Smart prices.</strong></div>
+  <div class="announcement">WELCOME TO MIKELITECH <strong>• Quality laptops. Smart prices.</strong></div>
   <header class="header">
     <div class="header-main">
       <a class="brand" href="#">
         <img class="brand-mark" src="images/miss-berry-logo.png" alt="Miss Berry emblem">
-        <div class="brand-name">MIKETECHNOLOGY<small>QUALITY LAPTOPS • UAE</small></div>
+        <div class="brand-name">MIKELITECH<small>QUALITY LAPTOPS • UAE</small></div>
       </a>
       <form class="search" id="searchForm">
         <input id="searchInput" type="search" placeholder="Search laptops..." aria-label="Search laptops">
@@ -472,11 +472,11 @@
 
   <footer id="about">
     <div class="footer-inner">
-      <div><a class="brand" href="#"><img class="brand-mark" src="images/miss-berry-logo.png" alt="Miss Berry emblem"><div class="brand-name">MIKETECH<small>QUALITY LAPTOPS • GHANA - UAE </small></div></a><p>Your destination for quality laptops at smart prices. Based in the UAE.</p></div>
+      <div><a class="brand" href="#"><img class="brand-mark" src="images/miss-berry-logo.png" alt="Miss Berry emblem"><div class="brand-name">MIKELITECH<small>QUALITY LAPTOPS • GHANA - UAE </small></div></a><p>Your destination for quality laptops at smart prices. Based in the UAE.</p></div>
       <div><h4>Customer care</h4><p><a href="#products">Shop products</a><br><a href="#about">About us</a><br><a href="#" id="footerWhatsApp" class="whatsapp-contact"><svg class="whatsapp-icon" aria-hidden="true"><use href="#whatsappMark"></use></svg>Chat with me on WhatsApp</a></p></div>
-      <div><h4>Store information</h4><p>United Arab Emirates<br>Prices displayed in AED<br>© <span id="year"></span> MIKETECH</p></div>
+      <div><h4>Store information</h4><p>United Arab Emirates<br>Prices displayed in AED<br>© <span id="year"></span> MIKELITECH</p></div>
     </div>
-    <div class="copyright">Designed for Malik Omar Technology. Product availability and delivery terms should be confirmed with the store.</div>
+    <div class="copyright">Designed for MIKELITECH. Product availability and delivery terms should be confirmed with the store.</div>
   </footer>
 
   <div class="overlay" id="cartOverlay">
@@ -692,7 +692,7 @@
       const items=cart.map(item=>{const product=products.find(p=>p.id===item.id);return product?`• ${product.name} × ${item.qty} — ${money(product.price*item.qty)}`:"";}).filter(Boolean);
       const reference=checkoutOrderDraft?`${checkoutOrderDraft.localOnly?"WhatsApp draft reference":"Order reference"}: ${checkoutOrderDraft.id}\n`:"";
       const offlineNote=checkoutOrderDraft&&checkoutOrderDraft.localOnly?"Note: This draft is not in the store's online order list yet. Please confirm you received it.":"";
-      return `Hello MIKETECHNOLOGY, I would like to place this order:\n${reference}${items.join("\n")}\nTotal: ${money(orderTotal())}\nPayment: I would like to confirm payment options with the store on WhatsApp. I will not send payment until the store confirms.\nPlease confirm availability and delivery details.${offlineNote?`\n${offlineNote}`:""}`;
+      return `Hello MIKELITECH, I would like to place this order:\n${reference}${items.join("\n")}\nTotal: ${money(orderTotal())}\nPayment: I would like to confirm payment options with the store on WhatsApp. I will not send payment until the store confirms.\nPlease confirm availability and delivery details.${offlineNote?`\n${offlineNote}`:""}`;
     }
     function createOrderDraft(){
       return {
