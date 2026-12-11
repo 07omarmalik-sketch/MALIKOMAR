@@ -91,8 +91,7 @@
     .product-info{padding:14px}
     .product-category{font-size:10px;color:#999;text-transform:uppercase;letter-spacing:1px;font-weight:800}
     .product h3{font-size:14px;line-height:1.4;margin:7px 0 8px;min-height:39px}
-    .product-description{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:32px;margin:0;color:var(--muted);font-size:11px;line-height:1.45}
-    .product-description.specifications{color:#008da3;font-weight:700}
+    .product-description{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:32px;margin:0;color:#008da3;font-size:11px;font-weight:700;line-height:1.45}
     .rating{font-size:11px;color:#e69b19}
     .rating span{color:#888;margin-left:4px}
     .price-row{display:flex;align-items:baseline;gap:8px;margin:10px 0}
@@ -244,7 +243,7 @@
     .rating span{color:#a1b2a8}
     .old-price{color:#899b90}
     .stock{color:#53d994}
-    .product-description.specifications{color:#4de7ff}
+    .product-description{color:#4de7ff}
     .add-btn{background:#ffd400;color:#1a1a1a;border:1px solid #e6bd00}
     .add-btn:hover{background:#e6bd00;color:#111}
     .empty{background:#111a15;border-color:#34483a;color:#a1b2a8}
@@ -659,7 +658,7 @@
           <div class="product-info">
             <div class="product-category">${escapeHTML(p.category)}</div>
             <h3>${escapeHTML(p.name)}</h3>
-            <p class="product-description${p.id===2?" specifications":""}">${escapeHTML(p.description||"")}</p>
+            <p class="product-description">${escapeHTML(p.description||"")}</p>
             <div class="rating">★★★★★ <span>Store pick</span></div>
             <div class="price-row"><span class="price">${money(p.price)}</span>${p.oldPrice?`<span class="old-price">${money(p.oldPrice)}</span>`:""}</div>
             <div class="stock">● Available — confirm stock with store</div>
