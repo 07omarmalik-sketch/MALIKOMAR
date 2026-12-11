@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Shop quality laptops at MIKEELI.">
+  <meta name="description" content="Shop quality laptops and tablets at MIKETECHNOLOGY.">
   <link rel="icon" href="images/miss-berry-favicon.ico" type="image/x-icon">
-  <title>MIKEELI | Laptops</title>
+  <title>MIKETECHNOLOGY | Laptops &amp; Tablets</title>
   <style>
     :root {
       --ink:#202124; --muted:#6b7280; --orange:#f36b21; --orange-dark:#d95312;
@@ -91,6 +91,7 @@
     .product-info{padding:14px}
     .product-category{font-size:10px;color:#999;text-transform:uppercase;letter-spacing:1px;font-weight:800}
     .product h3{font-size:14px;line-height:1.4;margin:7px 0 8px;min-height:39px}
+    .product-description{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:32px;margin:0;color:var(--muted);font-size:11px;line-height:1.45}
     .rating{font-size:11px;color:#e69b19}
     .rating span{color:#888;margin-left:4px}
     .price-row{display:flex;align-items:baseline;gap:8px;margin:10px 0}
@@ -305,13 +306,20 @@
     .whatsapp-contact{display:inline-flex;align-items:center;gap:7px;color:#138a55;font-weight:800}
     .floating-whatsapp{position:fixed;right:20px;bottom:20px;z-index:40;padding:12px 18px;box-shadow:0 6px 20px #0004;font-size:14px}
     @media(max-width:620px){.floating-whatsapp{right:13px;bottom:13px;padding:11px 14px;font-size:13px}.floating-whatsapp .whatsapp-icon{width:23px;height:23px}}
-    .hero-slider{height:390px;position:relative;overflow:hidden;border:1px solid #174b31;border-radius:22px;background:linear-gradient(115deg,#071d13,#0b5938 63%,#14784b);box-shadow:var(--shadow)}
+    .hero-slider{height:390px;position:relative;overflow:hidden;border:1px solid #174b31;border-radius:22px;background:#071d13;box-shadow:var(--shadow)}
     .hero-slide{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;padding:34px 72px;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
+    .hero-slide[data-theme="blue"]{background:linear-gradient(115deg,#06376c,#087c9d)}
+    .hero-slide[data-theme="amber"]{background:linear-gradient(115deg,#542d0b,#b85e1d)}
+    .hero-slide[data-theme="plum"]{background:linear-gradient(115deg,#401751,#883467)}
+    .hero-slide[data-theme="red"]{background:linear-gradient(115deg,#581923,#b82f3d)}
+    .hero-slide[data-theme="teal"]{background:linear-gradient(115deg,#064349,#0b8277)}
+    .hero-slide[data-theme="green"]{background:linear-gradient(115deg,#07351f,#126343)}
     .hero-slide.is-active{opacity:1;visibility:visible}
     .hero-slide-copy{position:relative;z-index:1;max-width:470px}
     .hero-slide .eyebrow{color:#8ce4b2}
     .hero-slide h1{font-size:clamp(34px,4vw,55px);line-height:1.04;margin:14px 0;color:#f2faf5}
     .hero-slide p{max-width:420px;color:#c5ddce;line-height:1.65;font-size:14px}
+    .hero-slide-photo{width:100%;height:100%;min-height:0;display:grid;place-items:center}
     .hero-slide-image{width:100%;height:100%;min-height:0;object-fit:contain;filter:drop-shadow(0 18px 22px #0005)}
     .hero-slider .primary-btn{margin-top:8px}
     .hero-slider-control{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:42px;height:42px;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:50%;background:#071d13aa;color:#fff;font-size:27px;line-height:1}
@@ -327,12 +335,12 @@
   </style>
 </head>
 <body>
-  <div class="announcement">WELCOME TO MIKEELI <strong>• Quality laptops. Smart prices.</strong></div>
+  <div class="announcement">WELCOME TO MIKETECHNOLOGY <strong>• Quality laptops. Smart prices.</strong></div>
   <header class="header">
     <div class="header-main">
       <a class="brand" href="#">
         <img class="brand-mark" src="images/miss-berry-logo.png" alt="Miss Berry emblem">
-        <div class="brand-name">MIKEELI<small>QUALITY LAPTOPS • UAE</small></div>
+        <div class="brand-name">MIKETECHNOLOGY<small>QUALITY LAPTOPS • UAE</small></div>
       </a>
       <form class="search" id="searchForm">
         <input id="searchInput" type="search" placeholder="Search laptops..." aria-label="Search laptops">
@@ -351,50 +359,82 @@
   </header>
 
   <main class="wrap">
-    <section class="hero-slider" id="laptopBanner" aria-label="Featured laptop images">
-      <article class="hero-slide is-active" aria-hidden="false">
+    <section class="hero-slider" id="laptopBanner" aria-label="Featured product images">
+      <article class="hero-slide is-active" data-theme="blue" aria-hidden="false">
         <div class="hero-slide-copy">
           <div class="eyebrow">Your technology destination</div>
           <h1>Quality laptops. Affordable prices.</h1>
           <p>Explore quality business laptops for work, study and everyday use.</p>
-          <a href="#products" class="primary-btn">SHOP LAPTOPS&nbsp; →</a>
+          <a href="#product-1" class="primary-btn">SHOP LAPTOPS&nbsp; →</a>
         </div>
-        <img class="hero-slide-image" src="images/2.png" alt="HP EliteBook laptop open, showing its keyboard and screen">
+        <a class="hero-slide-photo" href="#product-1" aria-label="View the HP EliteBook 1040 G8 x360">
+          <img class="hero-slide-image" src="images/2.png" alt="HP EliteBook laptop open, showing its keyboard and screen">
+        </a>
       </article>
-      <article class="hero-slide" aria-hidden="true">
+      <article class="hero-slide" data-theme="amber" aria-hidden="true">
         <div class="hero-slide-copy">
           <div class="eyebrow">Built for your busy day</div>
           <h1>Powerful. Portable. Ready for work.</h1>
           <p>Find a dependable laptop for business, classes and everything in between.</p>
-          <a href="#products" class="primary-btn">EXPLORE THE LAPTOP&nbsp; →</a>
+          <a href="#product-1" class="primary-btn">EXPLORE THE LAPTOP&nbsp; →</a>
         </div>
-        <img class="hero-slide-image" src="images/3.png" alt="HP EliteBook x360 in tablet mode">
+        <a class="hero-slide-photo" href="#product-1" aria-label="View the HP EliteBook 1040 G8 x360">
+          <img class="hero-slide-image" src="images/3.png" alt="HP EliteBook x360 in tablet mode">
+        </a>
       </article>
-      <article class="hero-slide" aria-hidden="true">
+      <article class="hero-slide" data-theme="plum" aria-hidden="true">
         <div class="hero-slide-copy">
           <div class="eyebrow">A smart choice for work</div>
           <h1>Meet your next everyday laptop.</h1>
           <p>Shop the HP EliteBook 1040 G8 x360 with Intel Core i7 performance.</p>
-          <a href="#products" class="primary-btn">VIEW LAPTOP DETAILS&nbsp; →</a>
+          <a href="#product-1" class="primary-btn">VIEW LAPTOP DETAILS&nbsp; →</a>
         </div>
-        <img class="hero-slide-image" src="images/1.png" alt="Closed silver HP EliteBook laptop">
+        <a class="hero-slide-photo" href="#product-1" aria-label="View the HP EliteBook 1040 G8 x360">
+          <img class="hero-slide-image" src="images/1.png" alt="Closed silver HP EliteBook laptop">
+        </a>
       </article>
-      <article class="hero-slide" aria-hidden="true">
+      <article class="hero-slide" data-theme="red" aria-hidden="true">
         <div class="hero-slide-copy">
           <div class="eyebrow">HP EliteBook 1040 G8 x360</div>
           <h1>One laptop. More ways to get things done.</h1>
           <p>Touchscreen convenience, 16GB memory and a fast 512GB SSD.</p>
-          <a href="#products" class="primary-btn">SHOP THIS LAPTOP&nbsp; →</a>
+          <a href="#product-1" class="primary-btn">SHOP THIS LAPTOP&nbsp; →</a>
         </div>
-        <img class="hero-slide-image" src="images/4.png" alt="HP EliteBook 1040 G8 x360 laptop specifications">
+        <a class="hero-slide-photo" href="#product-1" aria-label="View the HP EliteBook 1040 G8 x360">
+          <img class="hero-slide-image" src="images/4.png" alt="HP EliteBook 1040 G8 x360 laptop specifications">
+        </a>
       </article>
-      <button class="hero-slider-control hero-slider-prev" type="button" aria-label="Show previous laptop image">‹</button>
-      <button class="hero-slider-control hero-slider-next" type="button" aria-label="Show next laptop image">›</button>
-      <div class="hero-slider-dots" role="group" aria-label="Choose a laptop image">
+      <article class="hero-slide" data-theme="teal" aria-hidden="true">
+        <div class="hero-slide-copy">
+          <div class="eyebrow">Galaxy Tab A (2019) · 10.1-inch</div>
+          <h1>Your everyday tablet, ready to go.</h1>
+          <p>64 GB storage and 4 GB RAM. Galaxy Tab A (2019), 10.1-inch, AED 200.</p>
+          <a href="#product-2" class="primary-btn">VIEW THE GALAXY TAB&nbsp; →</a>
+        </div>
+        <a class="hero-slide-photo" href="#product-2" aria-label="View the Samsung Galaxy Tab A (2019)">
+          <img class="hero-slide-image" src="images/samsung-galaxy-tab-front.png" alt="Front of Samsung Galaxy Tab A (2019), showing the home screen">
+        </a>
+      </article>
+      <article class="hero-slide" data-theme="green" aria-hidden="true">
+        <div class="hero-slide-copy">
+          <div class="eyebrow">Samsung Galaxy Tab A (2019)</div>
+          <h1>See it from every side.</h1>
+          <p>64 GB storage and 4 GB RAM, shown from both sides.</p>
+          <a href="#product-2" class="primary-btn">SHOP THE GALAXY TAB&nbsp; →</a>
+        </div>
+        <a class="hero-slide-photo" href="#product-2" aria-label="View the Samsung Galaxy Tab A (2019)">
+          <img class="hero-slide-image" src="images/samsung-galaxy-tab-back.png" alt="Back of the silver Samsung Galaxy Tab A (2019)">
+        </a>
+      </article>
+      <button class="hero-slider-control hero-slider-prev" type="button" aria-label="Show previous featured product">‹</button>
+      <button class="hero-slider-control hero-slider-next" type="button" aria-label="Show next featured product">›</button>
+      <div class="hero-slider-dots" role="group" aria-label="Choose a featured product image">
         <button class="hero-slider-dot" type="button" aria-label="Show image 1" aria-current="true"></button>
         <button class="hero-slider-dot" type="button" aria-label="Show image 2" aria-current="false"></button>
         <button class="hero-slider-dot" type="button" aria-label="Show image 3" aria-current="false"></button>
         <button class="hero-slider-dot" type="button" aria-label="Show image 4" aria-current="false"></button>
+        <button class="hero-slider-dot" type="button" aria-label="Show image 5" aria-current="false"></button>
+        <button class="hero-slider-dot" type="button" aria-label="Show image 6" aria-current="false"></button>
       </div>
     </section>
 
@@ -407,10 +447,10 @@
 
     <section id="products">
       <div class="section-head">
-        <div><h2>Available laptop</h2><p>Tap any laptop photo to view it larger and see it clearly.</p></div>
+        <div><h2>Available products</h2><p>Tap a product photo to view it larger and see every image.</p></div>
       </div>
       <div class="toolbar">
-        <div class="filters" id="filters"><button class="filter active" data-category="Laptops">💻 Laptops</button></div>
+        <div class="filters" id="filters"><button class="filter active" data-category="All">All products</button><button class="filter" data-category="Laptops">💻 Laptops</button><button class="filter" data-category="Tablets">📱 Tablets</button></div>
         <select class="sort" id="sortSelect" aria-label="Sort products">
           <option value="featured">Sort: Featured</option>
           <option value="low">Price: Low to high</option>
@@ -432,11 +472,11 @@
 
   <footer id="about">
     <div class="footer-inner">
-      <div><a class="brand" href="#"><img class="brand-mark" src="images/miss-berry-logo.png" alt="Miss Berry emblem"><div class="brand-name">MIKEELI<small>QUALITY LAPTOPS • GHANA - UAE </small></div></a><p>Your destination for quality laptops at smart prices. Based in the UAE.</p></div>
+      <div><a class="brand" href="#"><img class="brand-mark" src="images/miss-berry-logo.png" alt="Miss Berry emblem"><div class="brand-name">MIKETECH<small>QUALITY LAPTOPS • GHANA - UAE </small></div></a><p>Your destination for quality laptops at smart prices. Based in the UAE.</p></div>
       <div><h4>Customer care</h4><p><a href="#products">Shop products</a><br><a href="#about">About us</a><br><a href="#" id="footerWhatsApp" class="whatsapp-contact"><svg class="whatsapp-icon" aria-hidden="true"><use href="#whatsappMark"></use></svg>Chat with me on WhatsApp</a></p></div>
-      <div><h4>Store information</h4><p>United Arab Emirates<br>Prices displayed in AED<br>© <span id="year"></span> MIKEELI</p></div>
+      <div><h4>Store information</h4><p>United Arab Emirates<br>Prices displayed in AED<br>© <span id="year"></span> MIKETECH</p></div>
     </div>
-    <div class="copyright">Designed for MIKEELI. Product availability and delivery terms should be confirmed with the store.</div>
+    <div class="copyright">Designed for Malik Omar Technology. Product availability and delivery terms should be confirmed with the store.</div>
   </footer>
 
   <div class="overlay" id="cartOverlay">
@@ -445,20 +485,18 @@
       <div id="cartItems"></div>
       <div class="cart-total"><span>Total</span><span id="cartTotal">AED 0.00</span></div>
       <button class="primary-btn full" id="checkoutBtn">Continue to checkout</button>
-      <p style="font-size:11px;color:#888;line-height:1.5">Choose Pay on Delivery, MTN MoMo, or WhatsApp payment at checkout.</p>
+      <p style="font-size:11px;color:#888;line-height:1.5">Place your order through WhatsApp and confirm payment with the store.</p>
     </aside>
   </div>
 
   <div class="modal-wrap" id="checkoutModal">
     <div class="modal">
       <div class="drawer-head"><h2>Order summary</h2><button class="close" data-close="checkoutModal">×</button></div>
-      <p class="sub">Choose how you want to pay. WhatsApp orders are saved before WhatsApp opens.</p>
+      <p class="sub">Place your order to save it, then continue with the store on WhatsApp to confirm payment and delivery.</p>
       <div id="checkoutSummary"></div>
       <fieldset class="payment-methods">
         <legend>Payment method</legend>
-        <label class="payment-option"><input type="radio" name="paymentMethod" value="delivery" checked><span><strong>Pay on delivery</strong><small>Pay when your laptop is delivered.</small></span></label>
-        <label class="payment-option"><input type="radio" name="paymentMethod" value="momo"><span><strong>MTN Mobile Money</strong><small>+233557071273 · Account name: MICHAEL BUKROH</small></span></label>
-        <label class="payment-option"><input type="radio" name="paymentMethod" value="whatsapp"><span><strong>WhatsApp payment</strong><small>Place your order to save it, then WhatsApp opens so you can confirm payment and delivery with the store. Do not pay until the store confirms.</small></span></label>
+        <label class="payment-option"><input type="radio" name="paymentMethod" value="whatsapp" checked><span><strong>WhatsApp payment</strong><small>Confirm payment and delivery with the store on WhatsApp. Do not send payment until the store confirms.</small></span></label>
       </fieldset>
       <div class="notice payment-instructions" id="paymentInstructions"></div>
       <div class="notice" id="orderBackendWarning" role="status" hidden></div>
@@ -466,9 +504,8 @@
       <div class="notice payment-instructions" id="orderSubmitNotice" role="status" aria-live="polite" hidden></div>
       <div class="whatsapp-order" id="orderActions" hidden>
         <strong>Continue your order with the store</strong>
-        <p>Your order is not sent until you tap WhatsApp or email below and press Send in that app.</p>
+        <p>Your order is not sent until you tap WhatsApp and press Send in the app.</p>
         <a class="whatsapp-link" id="whatsappOrder" href="#" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-icon" aria-hidden="true"><use href="#whatsappMark"></use></svg>Chat with me on WhatsApp</a>
-        <a class="whatsapp-link" id="emailOrder" href="#" style="margin-top:8px;background:#e6bd00;color:#17251f">Email the order to 07OMARMALIK@GMAIL.COM</a>
         <button class="filter full" id="viewOrdersFromCheckout" type="button" style="margin-top:8px">View My Orders</button>
       </div>
       <button class="filter full" id="checkoutClose" style="margin-top:14px">Close</button>
@@ -499,9 +536,6 @@
     const STORE_CONFIG = {
       currency: "AED",
       whatsappNumber: "971505961730",
-      mtnMomoNumber: "+233557071273",
-      mtnMomoAccountName: "MICHAEL BUKROH",
-      storeEmail: "07OMARMALIK@GMAIL.COM",
       supabaseUrl: SUPABASE_SETTINGS.url||"",
       supabaseAnonKey: SUPABASE_SETTINGS.anonKey||""
     };
@@ -512,7 +546,8 @@
     document.getElementById("floatingWhatsApp").href=`https://wa.me/${STORE_CONFIG.whatsappNumber}`;
 
     const starterProducts = [
-      {id:1,name:"HP EliteBook 1040 G8 x360 | Intel Core i7",category:"Laptops",price:1200,oldPrice:null,badge:"Available now",description:"Intel Core i7-1185G7, 16GB RAM, 512GB NVMe SSD, 14-inch FHD touchscreen and 6-month warranty.",image:"images/2.png",images:[{src:"images/2.png",label:"Laptop open"},{src:"images/3.png",label:"x360 touchscreen view"},{src:"images/1.png",label:"Laptop closed"},{src:"images/4.png",label:"Specifications and price"}]}
+      {id:1,name:"HP EliteBook 1040 G8 x360 | Intel Core i7",category:"Laptops",price:1200,oldPrice:null,badge:"Available now",description:"Intel Core i7-1185G7, 16GB RAM, 512GB NVMe SSD, 14-inch FHD touchscreen and 6-month warranty.",image:"images/2.png",images:[{src:"images/2.png",label:"Laptop open"},{src:"images/3.png",label:"x360 touchscreen view"},{src:"images/1.png",label:"Laptop closed"},{src:"images/4.png",label:"Specifications and price"}]},
+      {id:2,name:"Galaxy Tab A (2019) - 10.1\"",category:"Tablets",price:200,oldPrice:null,badge:"Available now",description:"Samsung Galaxy Tab A (2019) with a 10.1-inch display, 64GB storage and 4GB RAM.",image:"images/samsung-galaxy-tab-front.png",images:[{src:"images/samsung-galaxy-tab-front.png",label:"Tablet front"},{src:"images/samsung-galaxy-tab-back.png",label:"Tablet back"}]}
     ];
     const galleryIndexes = {};
     const detailGalleryIndexes = {};
@@ -528,8 +563,20 @@
         return false;
       }
       return true;
-    }):starterProducts;
+    }):[...starterProducts];
     if(Array.isArray(savedProducts)&&products.length!==savedProducts.length){
+      localStorage.setItem("mot_laptops_only_products",JSON.stringify(products));
+    }
+    const savedGalaxyTab=products.find(product=>Number(product.id)===2);
+    if(!savedGalaxyTab
+      ||savedGalaxyTab.name!==starterProducts[1].name
+      ||savedGalaxyTab.category!==starterProducts[1].category
+      ||savedGalaxyTab.price!==starterProducts[1].price
+      ||savedGalaxyTab.description!==starterProducts[1].description
+      ||savedGalaxyTab.image!==starterProducts[1].image
+      ||JSON.stringify(savedGalaxyTab.images)!==JSON.stringify(starterProducts[1].images)){
+      if(savedGalaxyTab)Object.assign(savedGalaxyTab,starterProducts[1]);
+      else products.push(starterProducts[1]);
       localStorage.setItem("mot_laptops_only_products",JSON.stringify(products));
     }
     const savedFeaturedLaptop=products.find(p=>p.id===1);
@@ -547,7 +594,7 @@
     let orderHistory = load("mot_laptops_order_requests",[]);
     if(!Array.isArray(orderHistory))orderHistory=[];
     let checkoutOrderDraft = null;
-    let activeCategory = "Laptops";
+    let activeCategory = "All";
     let searchTerm = "";
 
     const grid = document.getElementById("productGrid");
@@ -601,7 +648,7 @@
       if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
       if(!list.length){grid.innerHTML='<div class="empty">No products found. Try another search or category.</div>';return;}
       grid.innerHTML=list.map(p=>`
-        <article class="product">
+        <article class="product" id="product-${escapeHTML(p.id)}">
           <div class="product-image">
             ${renderProductGallery(p)}
             ${p.badge?`<span class="tag">${escapeHTML(p.badge)}</span>`:""}
@@ -610,6 +657,7 @@
           <div class="product-info">
             <div class="product-category">${escapeHTML(p.category)}</div>
             <h3>${escapeHTML(p.name)}</h3>
+            <p class="product-description">${escapeHTML(p.description||"")}</p>
             <div class="rating">★★★★★ <span>Store pick</span></div>
             <div class="price-row"><span class="price">${money(p.price)}</span>${p.oldPrice?`<span class="old-price">${money(p.oldPrice)}</span>`:""}</div>
             <div class="stock">● Available — confirm stock with store</div>
@@ -641,12 +689,10 @@
     function closeModal(id){document.getElementById(id).classList.remove("show");}
     function orderTotal(){return cart.reduce((total,item)=>{const product=products.find(p=>p.id===item.id);return total+(product?product.price*item.qty:0)},0);}
     function orderMessage(){
-      const method=document.querySelector('input[name="paymentMethod"]:checked').value;
       const items=cart.map(item=>{const product=products.find(p=>p.id===item.id);return product?`• ${product.name} × ${item.qty} — ${money(product.price*item.qty)}`:"";}).filter(Boolean);
-      const payment=method==="momo"?`Payment: MTN Mobile Money to ${STORE_CONFIG.mtnMomoNumber}, account name ${STORE_CONFIG.mtnMomoAccountName}. I will confirm the order before sending payment.`:method==="whatsapp"?"Payment: I would like to discuss payment options with the store on WhatsApp. I will not send payment until the store confirms.":"Payment: Pay on delivery.";
       const reference=checkoutOrderDraft?`${checkoutOrderDraft.localOnly?"WhatsApp draft reference":"Order reference"}: ${checkoutOrderDraft.id}\n`:"";
       const offlineNote=checkoutOrderDraft&&checkoutOrderDraft.localOnly?"Note: This draft is not in the store's online order list yet. Please confirm you received it.":"";
-      return `Hello MIKEELI, I would like to place this order:\n${reference}${items.join("\n")}\nTotal: ${money(orderTotal())}\n${payment}\nPlease confirm availability and delivery details.${offlineNote?`\n${offlineNote}`:""}`;
+      return `Hello MIKETECHNOLOGY, I would like to place this order:\n${reference}${items.join("\n")}\nTotal: ${money(orderTotal())}\nPayment: I would like to confirm payment options with the store on WhatsApp. I will not send payment until the store confirms.\nPlease confirm availability and delivery details.${offlineNote?`\n${offlineNote}`:""}`;
     }
     function createOrderDraft(){
       return {
@@ -783,15 +829,9 @@
     function updateCheckoutPayment(){
       const method=document.querySelector('input[name="paymentMethod"]:checked').value;
       if(checkoutOrderDraft)checkoutOrderDraft.paymentMethod=method;
-      document.getElementById("paymentInstructions").textContent=method==="momo"
-        ?`MTN MoMo: ${STORE_CONFIG.mtnMomoNumber}. Account name: ${STORE_CONFIG.mtnMomoAccountName}. Please confirm your order and delivery details by WhatsApp or email before sending payment.`
-        :method==="whatsapp"
-          ?"Place your order to save it. WhatsApp will open next so you can confirm payment and delivery with the store. Do not send payment until the store confirms."
-          :"Pay when delivered. Please confirm laptop availability and any delivery charge with the store by WhatsApp or email.";
+      document.getElementById("paymentInstructions").textContent="Place your order to save it. WhatsApp will open next so you can confirm payment and delivery with the store. Do not send payment until the store confirms.";
       const message=orderMessage();
       document.getElementById("whatsappOrder").href=`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
-      const subject=encodeURIComponent(`Laptop order ${checkoutOrderDraft?checkoutOrderDraft.id:""}`);
-      document.getElementById("emailOrder").href=`mailto:${STORE_CONFIG.storeEmail}?subject=${subject}&body=${encodeURIComponent(message)}`;
       const button=document.getElementById("placeOrder");
       if(!button.disabled&&button.textContent!=="Order placed"){
         button.textContent="Place order";
@@ -847,7 +887,7 @@
     document.getElementById("cartOpen").addEventListener("click",openCart);
     document.getElementById("cartClose").addEventListener("click",()=>document.getElementById("cartOverlay").classList.remove("show"));
     document.getElementById("cartOverlay").addEventListener("click",e=>{if(e.target.id==="cartOverlay")e.currentTarget.classList.remove("show");});
-    document.getElementById("wishlistOpen").addEventListener("click",()=>{activeCategory="Laptops";searchTerm="";document.getElementById("searchInput").value="";const ids=new Set(wishlist);const list=products.filter(p=>ids.has(p.id));grid.innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-image"><img src="${escapeHTML(primaryImage(p))}" alt=""></div><div class="product-info"><div class="product-category">${escapeHTML(p.category)}</div><h3>${escapeHTML(p.name)}</h3><div class="price-row"><span class="price">${money(p.price)}</span></div><button class="add-btn" data-add="${p.id}">＋ Add to cart</button><button class="filter" style="width:100%;margin-top:7px" data-wish="${p.id}">Remove from wishlist</button></div></article>`).join(""):'<div class="empty">Your wishlist is empty.</div>';document.getElementById("products").scrollIntoView();});
+    document.getElementById("wishlistOpen").addEventListener("click",()=>{activeCategory="All";searchTerm="";document.getElementById("searchInput").value="";const ids=new Set(wishlist);const list=products.filter(p=>ids.has(p.id));grid.innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-image"><img src="${escapeHTML(primaryImage(p))}" alt=""></div><div class="product-info"><div class="product-category">${escapeHTML(p.category)}</div><h3>${escapeHTML(p.name)}</h3><p class="product-description">${escapeHTML(p.description||"")}</p><div class="price-row"><span class="price">${money(p.price)}</span></div><button class="add-btn" data-add="${p.id}">＋ Add to cart</button><button class="filter" style="width:100%;margin-top:7px" data-wish="${p.id}">Remove from wishlist</button></div></article>`).join(""):'<div class="empty">Your wishlist is empty.</div>';document.getElementById("products").scrollIntoView();});
     document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
     document.querySelectorAll(".modal-wrap").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show");}));
     document.getElementById("checkoutBtn").addEventListener("click",()=>{
@@ -904,7 +944,7 @@
     document.getElementById("newsletterForm").addEventListener("submit",e=>{e.preventDefault();alert("Thanks for your interest! Connect an email marketing service to collect subscriptions.");e.target.reset();});
     document.getElementById("newsletterForm").addEventListener("submit",e=>{e.preventDefault();alert("Thanks for your interest! Connect an email marketing service to collect subscriptions.");e.target.reset();});
     document.getElementById("year").textContent=new Date().getFullYear();
-    setCategory("Laptops");updateCounts();
+    setCategory("All");updateCounts();
   </script>
 </body>
 </html>
