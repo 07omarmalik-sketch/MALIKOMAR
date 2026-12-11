@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/MIKETECH/malik_omar_technology_black_green.html"
+    },
+    {
+      "source": "/images/:path*",
+      "destination": "/MIKETECH/images/:path*"
+    }
+  ]
+}
